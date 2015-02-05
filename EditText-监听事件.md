@@ -71,6 +71,7 @@ public class EditTextActivity extends Activity {
 					
 				}else {
 					Toast.makeText(mContext, "正在加载相关内容。。。", 2000).show();
+                                        /*可以从服务器上获取输入关键字相关的内容，一下拉列表形式显示*/
 				}
 
 			}
@@ -82,7 +83,7 @@ public class EditTextActivity extends Activity {
 			public boolean onEditorAction(TextView v, int actionId,
 					KeyEvent event) {
 				if (actionId == 0 && event.getAction() == KeyEvent.ACTION_DOWN) {
-					Toast.makeText(mContext, "正在查找。。。", 2000).show();
+					Toast.makeText(mContext, "正在查找。。。", 2000).show();                                        
 					return true;
 				}
 				return false;
