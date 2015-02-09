@@ -1,12 +1,12 @@
 # [Bugly ](http://bugly.qq.com/)([视频教学](http://www.jikexueyuan.com/course/406.html))
 ###（一）  Android Crash 分类：
 ###### 1,Java Crash ： java 代码触发，jvm 虚拟机退出，系统弹框提醒用户(游戏，视频中)！Crash 工具能够捕获
-###### 2, Native Crash : C/C++ 代码触发，Linux 进程退出，无系统提醒！闪退，绝大多数Crash工具不能捕获
+###### 2, Native Crash : C/C++ 代码触发，Linux 进程退出，无系统提醒！闪退，绝大多数Crash工具不能捕获，一般是_白屏_，然后退出
 
 ####为了让开发者迅速获取奔溃信息，腾讯开发第三方[SDK(Bugly)](http://bugly.qq.com/whitebook)（[Bugly iOS](http://bugly.qq.com/iossdk)，[Bugly Android ](http://bugly.qq.com/androidsdk)），迅速跟踪查找奔溃信息。
 ###（二）  对于Bugly Android 可发可以参考[Bugly Android 使用文档](http://bugly.qq.com/androidsdk)，总结一下自己在实现第三方SDK中遇到的问题
-####1，在添加权限和添加sdk之后可以实现追踪简单的奔溃日志，其中appId 是会根据不同的项目生产不同的id，开发者需要正确提供id，否则无法获得奔溃信息。
-####2，如果要更加详细统计奔溃奔溃，渠道号，需要添加如下代码：
+###### 1,在添加权限和添加sdk之后可以实现追踪简单的奔溃日志，其中appId 是会根据不同的项目生产不同的id，开发者需要正确提供id，否则无法获得奔溃信息。
+###### 2,如果要更加详细统计奔溃奔溃，渠道号，需要添加如下代码：
 
 	private void crashReport(){
 		Context appContext = this.getApplicationContext();
@@ -15,7 +15,7 @@
 		UserStrategy strategy = new UserStrategy(getApplicationContext()); //App的策略Bean
 		strategy.setAppChannel( "myChannel");     //设置渠道
 		strategy.setAppVersion(getVersionName());      //App的版本
-		strategy.setAppReportDelay(5000);  //设置SDK处理延时，毫秒
+		strategy.setAppReportDelay(5000);  //设置SDK处理延时，满足重要的功能先使用，毫秒
 		CrashReport.initCrashReport(appContext, appId, isDebug,strategy);
 		
 	}
@@ -43,12 +43,30 @@
 #####     _其中获取渠道号，可通过如下方法：_
 
        待定。。。
-###（三）  关于NDK动态库，在Bugly中添加libBugly.os 可以捕获Native 异常，但是目前支持 armeabi、armeabi-v7a，简单解释一下armeabi、armeabi-v7a：
+###（三）  查看Crash
+###### 1,通过在[Apps 信息](http://bugly.qq.com/apps)，查看
+###### 2,添加LogCat ，在Filter Name和by Log Tag 中添加CrashReport，查看Log
+###（四）  Android Java 符号表配置
+####_在代码混淆之后，上报Crash可能是某些字符，比如a,j 他们是用来代替被混淆的类,如果不添加符号表，上报的信息不是很方便阅读_
+###### 1,在工程中找到project.properties文件，去掉
+proguard.config=${sdk.dir}/tools/proguard/proguard-android.txt:proguard-project.txt前面的#
+###### 2, 在工程中找到proguard-project.txt 文件，添加
+-keep class * extends android.app.Activity{*;}
+-keep class * extends android.app.Service{*;}
+-keep public class com.tencent.bugly.crashreport.crash.jni.NativeCrashHandler{public *; native <methods>;}
+-keep public interface com.tencent.bugly.crashreport.crash.jni.NativeExceptionHandler{*;}
+###### 3,对APP进行签名，会产生proguard文件夹，copy文件夹下的mapping.txt文件
+###### 4,上次至[设置-符号表](http://bugly.qq.com/apps)，在重写上报的crash 中的字符会被替换
+####3，添加Bugly上报用户时，调用方法：CrashReport.setUserId("sg");调用位置如下：
+		strategy.setAppReportDelay(5000);  //设置SDK处理延时，毫秒
+		CrashReport.initCrashReport(appContext, appId, isDebug,strategy);
+		CrashReport.setUserId("sg");
+###（五）  关于NDK动态库，在Bugly中添加libBugly.os 可以捕获Native 异常，但是目前支持 armeabi、armeabi-v7a，简单解释一下armeabi、armeabi-v7a：
 #####    _在Android工程中，在根目录下有一个libs 文件夹，此文件下包括了armeabi、armeabi-v7a两个夹，c代码编译成的本地库（.os）就会放在两个文件夹中，其中根据cpu的类型不同，会选择不同文件夹中的c库，armeable 是针对普通的或者旧的arm v5 cpu，armeable-v7a是针对有浮点运算或者高级扩展功能的arm v7 cpu。_
 #####将libBugly.os 集成到工程中：
-1. 创建libs/armeable和libs/armeable-v7a 目录
-1. 把.os库拷贝到libs/armeabi、armeabi-v7a目录下
-1. 修改(或创建：在根目录下创建jni/Android.mk文件)Android.mk 配置文件，添加如下：
+###### 1,创建libs/armeable和libs/armeable-v7a 目录
+###### 2,把.os库拷贝到libs/armeabi、armeabi-v7a目录下
+###### 3,修改(或创建：在根目录下创建jni/Android.mk文件)Android.mk 配置文件，添加如下：
 _     include $(CLEAR_VARS)_
 
      _LOCAL_STATIC_LIBRARIES := libBugly_
@@ -60,6 +78,3 @@ _     include $(CLEAR_VARS)_
   **其中，**
   **LOCAL_PREBUILT_LIBS指定prebuilt so库规则，格式：别名:so文件路径。**
   **源码开发时，这个libmyso.so将会被放在out/target/product/<prjname>/system/lib/下，其中system/lib为加载动态库时缺省搜索路径。**
-###（四）  查看Crash
-#####1，通过在[Apps 信息](http://bugly.qq.com/apps)，查看
-#####2，添加LogCat ，在Filter Name和by Log Tag 中添加CrashReport，查看Log
