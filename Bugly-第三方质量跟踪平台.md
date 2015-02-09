@@ -46,7 +46,7 @@
 ###（三）  查看Crash
 ###### 1,通过在[Apps 信息](http://bugly.qq.com/apps)，查看
 ###### 2,添加LogCat ，在Filter Name和by Log Tag 中添加CrashReport，查看Log
-###（四）  Android Java 符号表配置
+###（四）Bugly  Android Java 符号表配置
 ####_在代码混淆之后，上报Crash可能是某些字符，比如a,j 他们是用来代替被混淆的类,如果不添加符号表，上报的信息不是很方便阅读_
 ###### 1,在工程中找到project.properties文件，去掉
 proguard.config=${sdk.dir}/tools/proguard/proguard-android.txt:proguard-project.txt前面的#
@@ -61,20 +61,18 @@ proguard.config=${sdk.dir}/tools/proguard/proguard-android.txt:proguard-project.
 		strategy.setAppReportDelay(5000);  //设置SDK处理延时，毫秒
 		CrashReport.initCrashReport(appContext, appId, isDebug,strategy);
 		CrashReport.setUserId("sg");
-###（五）  关于NDK动态库，在Bugly中添加libBugly.os 可以捕获Native 异常，但是目前支持 armeabi、armeabi-v7a，简单解释一下armeabi、armeabi-v7a：
+###（五） Bugly Android SO集成
+###### 1,[下载.SO](http://bugly.qq.com/whitebook)到本地
+###### 2,创建libs/armeable和libs/armeable-v7a 目录
+###### 3,把.os库分别拷贝到libs/armeabi、armeabi-v7a目录下
+###### 4,运行app，在发生Crash之后，可以在CrashReport 中查看信息（包括Native出错信息和Java调用出错信息）
+#####    关于NDK动态库，在Bugly中添加libBugly.os 可以捕获Native 异常，但是目前支持 armeabi、armeabi-v7a，简单解释一下armeabi、armeabi-v7a：
 #####    _在Android工程中，在根目录下有一个libs 文件夹，此文件下包括了armeabi、armeabi-v7a两个夹，c代码编译成的本地库（.os）就会放在两个文件夹中，其中根据cpu的类型不同，会选择不同文件夹中的c库，armeable 是针对普通的或者旧的arm v5 cpu，armeable-v7a是针对有浮点运算或者高级扩展功能的arm v7 cpu。_
-#####将libBugly.os 集成到工程中：
-###### 1,创建libs/armeable和libs/armeable-v7a 目录
-###### 2,把.os库拷贝到libs/armeabi、armeabi-v7a目录下
-###### 3,修改(或创建：在根目录下创建jni/Android.mk文件)Android.mk 配置文件，添加如下：
-_     include $(CLEAR_VARS)_
-
-     _LOCAL_STATIC_LIBRARIES := libBugly_
-
-     _LOCAL_PREBUILT_LIBS :=libBugly:libs/armeabi/libBugly.so_
-
-     _include $(BUILD_MULTI_PREBUILT)_
-
-  **其中，**
-  **LOCAL_PREBUILT_LIBS指定prebuilt so库规则，格式：别名:so文件路径。**
-  **源码开发时，这个libmyso.so将会被放在out/target/product/<prjname>/system/lib/下，其中system/lib为加载动态库时缺省搜索路径。**
+###（六）Bugly Android SO 符号表配置
+####_对用Native 上报信息查看，无法准确定位到c/c++代码具体哪一行，需要依赖Bugly Android SO 符号表具体定位。当然熟悉linux的同学可以通过address2line查找到具体出错的代码行号_
+#####    _在Android工程中，libs 和 obj 文件夹下都会有.SO文件，对于同名的.SO文件，大小相差很大，obj下的.SO大约是libs下的3到4倍，主要是应为它包含了debug信息，一般将libs下的.SO成为release SO(对外发布使用)，将obj文件下成为debug SO(开发调试使用)_
+###### 1,[下载.SO符号表](http://bugly.qq.com/whitebook)到本地
+###### 2,Bugly符号表工具需要在debug的SO中提取出函数的符号信息，进行堆栈还原。
+####### java -jar AndroidSymbolTools.jar -i debugSoPath -a armeabi
+#######解释：debugSoPath 为obj问价下debugSo路径， -a 为cpu类型
+###### 4,获取生成.zip符号表压缩包，上次至[设置-符号表](http://bugly.qq.com/apps)，在Crash上报之后查看Native上报错误信息
