@@ -44,7 +44,7 @@
 
        待定。。。
 ###（三）  查看Crash
-###### 1,通过在[Apps 信息](http://bugly.qq.com/apps)，查看
+###### 1,通过在[Apps 信息](http://bugly.qq.com/apps)【需要注册登录】，查看
 ###### 2,添加LogCat ，在Filter Name和by Log Tag 中添加CrashReport，查看Log
 ###（四）Bugly  Android Java 符号表配置
 ####_在代码混淆之后，上报Crash可能是某些字符，比如a,j 他们是用来代替被混淆的类,如果不添加符号表，上报的信息不是很方便阅读_
@@ -56,13 +56,13 @@ proguard.config=${sdk.dir}/tools/proguard/proguard-android.txt:proguard-project.
 -keep public class com.tencent.bugly.crashreport.crash.jni.NativeCrashHandler{public *; native <methods>;}
 -keep public interface com.tencent.bugly.crashreport.crash.jni.NativeExceptionHandler{*;}
 ###### 3,对APP进行签名，会产生proguard文件夹，copy文件夹下的mapping.txt文件
-###### 4,上次至[设置-符号表](http://bugly.qq.com/apps)，在重写上报的crash 中的字符会被替换
+###### 4,上次至[设置-符号表](http://bugly.qq.com/apps)【需要注册登录】，在重写上报的crash 中的字符会被替换
 ####3，添加Bugly上报用户时，调用方法：CrashReport.setUserId("sg");调用位置如下：
 		strategy.setAppReportDelay(5000);  //设置SDK处理延时，毫秒
 		CrashReport.initCrashReport(appContext, appId, isDebug,strategy);
 		CrashReport.setUserId("sg");
 ###（五） Bugly Android SO集成
-###### 1,[下载.SO](http://bugly.qq.com/whitebook)到本地
+###### 1,[下载.SO](http://bugly.qq.com/whitebook)【需要注册登录】到本地
 ###### 2,创建libs/armeable和libs/armeable-v7a 目录
 ###### 3,把.os库分别拷贝到libs/armeabi、armeabi-v7a目录下
 ###### 4,运行app，在发生Crash之后，可以在CrashReport 中查看信息（包括Native出错信息和Java调用出错信息）
@@ -71,8 +71,8 @@ proguard.config=${sdk.dir}/tools/proguard/proguard-android.txt:proguard-project.
 ###（六）Bugly Android SO 符号表配置
 ####_对用Native 上报信息查看，无法准确定位到c/c++代码具体哪一行，需要依赖Bugly Android SO 符号表具体定位。当然熟悉linux的同学可以通过address2line查找到具体出错的代码行号_
 #####    _在Android工程中，libs 和 obj 文件夹下都会有.SO文件，对于同名的.SO文件，大小相差很大，obj下的.SO大约是libs下的3到4倍，主要是应为它包含了debug信息，一般将libs下的.SO成为release SO(对外发布使用)，将obj文件下成为debug SO(开发调试使用)_
-###### 1,[下载.SO符号表](http://bugly.qq.com/whitebook)到本地
+###### 1,[下载.SO符号表](http://bugly.qq.com/whitebook)【需要注册登录】到本地
 ###### 2,Bugly符号表工具需要在debug的SO中提取出函数的符号信息，进行堆栈还原。
 ####### java -jar AndroidSymbolTools.jar -i debugSoPath -a armeabi
 #######解释：debugSoPath 为obj问价下debugSo路径， -a 为cpu类型
-###### 4,获取生成.zip符号表压缩包，上次至[设置-符号表](http://bugly.qq.com/apps)，在Crash上报之后查看Native上报错误信息
+###### 4,获取生成.zip符号表压缩包，上次至[设置-符号表](http://bugly.qq.com/apps)【需要注册登录】，在Crash上报之后查看Native上报错误信息
