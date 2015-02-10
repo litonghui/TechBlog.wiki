@@ -1,5 +1,5 @@
 ###### c/c++生成库函数有两种，在Linux系统下会生成.so文件，在Windows系统下会生成.dll 文件，因为Android是基于Linux开发的，需要添加.so文件。
-### Android 中添加.so库方法[参考博客](http://blog.csdn.net/jiuyueguang/article/details/9447245)
+### Android 中添加.so库方法 :point_right:[参考博客](http://blog.csdn.net/jiuyueguang/article/details/9447245) :+1:  :
 ####  特别注意：
 ###### 在Android中调用Native 方法时，例如上面博客中提到的 public static native String sayHello(); // 本地库函数，sayHello() 方法的位置一定要和当时.h 或者 .cpp 文件中方法包名和类名一定要一致。
 ###### 比如：上文.h 中sayHello方法定义是：
