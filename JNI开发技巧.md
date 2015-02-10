@@ -1,0 +1,1 @@
+###### c/c++生成库函数有两种，在Linux系统下会生成.so文件，在Windows系统下会生成.dll 文件，因为Android是基于Linux开发的，需要添加.so文件。
