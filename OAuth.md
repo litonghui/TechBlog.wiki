@@ -31,10 +31,11 @@
         "access_token":"***",//认证令牌，用于请求资源
         "token_type":"****",
         "expires_in":3600,//有效时间段
-        "refresh_token":"***",//刷新令牌，客户端利用他到授权服务器刷新
+        "refresh_token":"***",//刷新令牌，客户端利用他到授权服务器刷新，以前令牌失效
         "example_parameter":"****",
         }
-#####:sparkles:简化模式
+#####:sparkles:简化模式：用于手机，客户端，浏览器插件
+######
 #####:sparkles:密码模式
 #####:sparkles:客户端模式
 ***
