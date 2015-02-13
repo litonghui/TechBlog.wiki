@@ -30,8 +30,7 @@
 ######    在AndroidMainifest的Service中添加 
      <meta-data android:name="android.accessibilityservice" android:resource="@xml/accessible_service_config"/>
 ######    新建配置文件：
-<?xml version="1.0" encoding="utf-8"?>
-<accessibility-service
+`accessibility-service
         xmlns:android="http://schemas.android.com/apk/res/android"
         android:description="@string/app_name"
         android:accessibilityEventTypes="typeWindowStateChanged|typeNotificationStateChanged"
@@ -39,4 +38,11 @@
         android:packageNames="com.tencent.mm"
         android:notificationTimeout="100"
         android:accessibilityFlags="flagIncludeNotImportantViews"
-        android:canRetrieveWindowContent="true"/>
+        android:canRetrieveWindowContent="true"`
+######解释：
+        android:accessibilityEventTypes(指定时间服务类型，在设置被改变是调用)
+        android:accessibilityFeedbackType()
+        android:notificationTimeout(两个相同类型访问服务事件之间间隔)
+#####4，两个重要的信息：
+######1，Package Names :arrow_right: android:packageNames="com.tencent.mm"，指明用服务处理应用程序的事件
+######2，Event Types：指定服务时间的类型
