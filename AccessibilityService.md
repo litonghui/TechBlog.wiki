@@ -45,4 +45,4 @@
         android:notificationTimeout(两个相同类型访问服务事件之间间隔)
 #####4，两个重要的信息：
 ######1，Package Names :arrow_right: android:packageNames="com.tencent.mm"，指明用服务处理应用程序的事件
-######2，Event Types：指定服务时间的类型
+######2，Event Types：指定服务事件的类型
