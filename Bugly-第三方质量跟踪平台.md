@@ -72,7 +72,9 @@ proguard.config=${sdk.dir}/tools/proguard/proguard-android.txt:proguard-project.
 ####_对用Native 上报信息查看，无法准确定位到c/c++代码具体哪一行，需要依赖Bugly Android SO 符号表具体定位。当然熟悉linux的同学可以通过address2line查找到具体出错的代码行号_
 #####    _在Android工程中，libs 和 obj 文件夹下都会有.SO文件，对于同名的.SO文件，大小相差很大，obj下的.SO大约是libs下的3到4倍，主要是应为它包含了debug信息，一般将libs下的.SO成为release SO(对外发布使用)，将obj文件下成为debug SO(开发调试使用)_
 ###### 1,[下载.SO符号表](http://bugly.qq.com/whitebook)【需要注册登录】到本地
-###### 2,Bugly符号表工具需要在debug的SO中提取出函数的符号信息，进行堆栈还原。:exclamation::exclamation::exclamation:切记要obj目录下的so文件，否则无法生成，还要注意的是目前bugly系统只支持上传一个so生成的符号表
+###### 2,Bugly符号表工具需要在debug的SO中提取出函数的符号信息，进行堆栈还原。
+###### :exclamation::exclamation::exclamation:切记要obj目录下的so文件，否则无法生成，还要注意的是目前bugly系统只支持上传一个so生成的符号表
 ####### java -jar buglySymbolAndroid_1.1.jar -i .\libBuglyNative.so -a armeabi
 #######解释：debugSoPath 为obj问价下debugSo路径， -a 为cpu类型
 ###### 4,获取生成.zip符号表压缩包，上次至[设置-符号表](http://bugly.qq.com/apps)【需要注册登录】，在Crash上报之后查看Native上报错误信息
+####### 解释：目前bugly系统一个版本号对应一个mapping文件和一个符号表文件
