@@ -29,5 +29,4 @@ public class MainFragment extends BaseFragment {
 		View view = inflater.inflate(R.layout.fragment, container, false);
 		ButterKnife.inject(this, view);}
 
-##### Adapter 中使用注解
-##### Activity 中使用注解
+###更多细节查看[GitHub](https://github.com/JakeWharton/butterknife) 和 [官网](http://jakewharton.github.io/butterknife/)
