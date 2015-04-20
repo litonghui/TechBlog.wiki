@@ -45,7 +45,7 @@ public class EditTextActivity extends Activity {
 		}, 100);
 		/* 检测输入内容 */
 		mEditText.addTextChangedListener(new TextWatcher() {
-
+                /*private TextWatcher mEditText = new TextWatcher(){* //*可用通过接口使用*/
 			@Override
 			public void onTextChanged(CharSequence s, int start, int before,
 					int count) {
