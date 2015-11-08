@@ -28,7 +28,7 @@ ActivityCompat.requestPermissions()
         方法在M之前版本调用，OnRequestPermissionsResultCallback 直接被调用，带着正确的 PERMISSION_GRANTED或者 PERMISSION_DENIED 。
 ActivityCompat.shouldShowRequestPermissionRationale()
      在M之前版本调用，永远返回false。
-###3，	代码演示：
+###3，	代码演示：[Permission](https://github.com/litonghui/Permission)
 ###4，	建议
 #####1，	如果软件运行，被撤销权限，会造成crash，及时做好权限兼容问题
 #####2，	在为适配权限之前targetSdkVersion 不要设置为23
