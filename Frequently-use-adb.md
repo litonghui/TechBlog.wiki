@@ -1,0 +1,10 @@
+###Android 开发常用 adb 命令
+######作为一个Android 开发，adb 命令的熟悉可以提高开发效率，列举一些容易被人忽视的adb 命令：
+#### 1，adb shell pm clean com.android.hui 清空数据
+######或许你可以说清空数据我可以在“设置-应用-相应应用”中找到，手动清空，但是首先浪费时间，其次有的软件“相应应用”中没有清空缓存和数据，比如浏览器（sogou）相关的软件。所以熟悉这个命令很实用。推荐指数四颗星。
+#### 2，adb shell logcat *:e(v,d,i,w) 抓取log
+###### 当然你可以在Android studio 中通过可视化图形抓取log, 但是首先这样比较low ,其次有的奔溃会一闪而过，不能及时看清，当然这个命令就能方便一些了。推荐指数三颗星。
+#### 3，adb shell wm size ，adb shell wm density
+###### 不知道大家怎么查看手机的尺寸和密度，推荐上面两个命令wm szie 和 density 快速方便查看手机尺寸和密度，推荐指数3颗星
+#### 4，adb shell install(uninstall) 
+###### 这两个命令不说了，使用指数五颗星
