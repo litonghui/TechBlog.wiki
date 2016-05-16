@@ -11,6 +11,8 @@
 #### 5，adb shell am start -n/-a 显示、隐示启动或者调试组件
 ###### adb shell am start -a android.intent.action.VIEW -d https://github.com 通过浏览器调起github ,作为卸载挽留，使用这招。
 ###### adb shell am start -a android.intent.action.CALL -d tel:182xxxxxxxx 调用拨号键盘打电话。
+#### 6，adb shell dumpsys activity|findstr top-activity
+###### 获取运行在前台的应用，使用场景，查看当前堆栈所有应用。ZB指数4星
 
 
 ##未完待续。。。
