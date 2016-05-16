@@ -8,5 +8,9 @@
 ###### 不知道大家怎么查看手机的尺寸和密度，推荐上面两个命令wm szie 和 density 快速方便查看手机尺寸和密度，推荐指数3颗星
 #### 4，adb shell install(uninstall) 
 ###### 这两个命令不说了，推荐指数5颗星
+#### 5，adb shell am start -n/-a 显示、隐示启动或者调试组件
+###### adb shell am start -a android.intent.action.VIEW -d https://github.com 通过浏览器调起github ,作为卸载挽留，使用这招。
+###### adb shell am start -a android.intent.action.CALL -d tel:182xxxxxxxx 调用拨号键盘打电话。
+
 
 ##未完待续。。。
