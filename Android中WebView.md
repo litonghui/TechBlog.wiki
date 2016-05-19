@@ -25,6 +25,30 @@
       }
 
 #### 三，JavaScript 与 Java 
+###### JavaScript 调用 Java 代码：
+
+     -------JavaScript.js-----------
+
+       <script type="text/javascript">
+          function setPageTitle(title){
+                window.webpage.onSetTitle(title);
+             }
+        </script>
+
+     -------XXXXActivity.java-----------
+
+        WebSettings webSettings = mWebView.getSettings();
+        webSettings.setJavaScriptEnabled(true);
+        JsInterface jsInterface = new JsInterface();
+        mWebView.addJavascriptInterface(jsInterface, "webpage");
+
+
+        public class JsInterface implements NonProguard{
+         @JavascriptInterface
+            public void onSetTitle(String title) {}
+        }
+
+
 #### 四，重要方法
 
 
