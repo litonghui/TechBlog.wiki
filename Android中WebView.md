@@ -48,6 +48,8 @@
             public void onSetTitle(String title) {}
         }
 
+        JsInterface 继承接口NonProguard ,在代码混淆时候，记得-keep class com.android.interfaces.NonProguard，否则JsInterface 类被混淆之后JavaScript 找不到该类，里面方法也就查找失败
+
 ###### Java 调用 JavaScript 代码：
 
 #### 四，重要方法
