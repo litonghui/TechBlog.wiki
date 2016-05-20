@@ -55,8 +55,26 @@
 #### 四，重要方法
 
 
-* [WebViewClient](https://developer.android.com/reference/android/webkit/WebViewClient.html)
-* [WebChromeClient](https://developer.android.com/reference/android/webkit/WebViewClient.html) 
+* [WebViewClient](https://developer.android.com/reference/android/webkit/WebViewClient.html)，从自带方法中，可以理解为在页面加载过程中请求时间，处理通知等.
+
+        public void onPageStarted(WebView view, String url, Bitmap favicon){ 
+           super.onPageStarted(view, url, favicon);
+        }  // 页面开始加载，可以设置加载动画 
+
+        public boolean shouldOverrideUrlLoading(WebView view, String url) {
+            view.loadUrl(url);
+            return true;  // 返回true，webview 处理url 根据程序执行，例如web 页面的连接，点击之后调起自己activity，而不是webview 直接转到连接的页面
+        }  // 使用 Webview 加载网页,如果不设置会选择浏览器打开网页。
+
+        onPageFinished(WebView view, String url)
+
+        .....
+* [WebChromeClient](https://developer.android.com/reference/android/webkit/WebViewClient.html) ，在网页加载网页的渲染，图标展示，js 交互。
+
+        public boolean onJsAlert(WebView view, String url, String message,
+                    JsResult result) {} // js 通过该方法确认弹窗
+
+        public void onProgressChanged(WebView view, int newProgress) {} //显示更新加载进度
 
 #### 五，开发注意问题
 
