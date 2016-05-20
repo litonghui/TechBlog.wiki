@@ -69,7 +69,7 @@
         onPageFinished(WebView view, String url)
 
         .....
-* [WebChromeClient](https://developer.android.com/reference/android/webkit/WebViewClient.html) ，在网页加载网页的渲染，图标展示，js 交互。
+* [WebChromeClient](https://developer.android.com/reference/android/webkit/WebChromeClient.html) ，在网页加载网页的渲染，图标展示，js 交互。
 
         public boolean onJsAlert(WebView view, String url, String message,
                     JsResult result) {} // js 通过该方法确认弹窗
