@@ -51,6 +51,20 @@
         JsInterface 继承接口NonProguard ,在代码混淆时候，记得-keep class com.android.interfaces.NonProguard，否则JsInterface 类被混淆之后JavaScript 找不到该类，里面方法也就查找失败
 
 ###### Java 调用 JavaScript 代码：
+       Android 开发切忌UI 线程被阻塞，因此不能再UI线程操作js，推荐使用方法如下：
+       mHandler.postDelayed(new Runnable() {
+           @Override
+           public void run() {
+           mWebView.loadUrl("javascript:wave()");
+       }
+
+      当然在Android 4.4 中提供了方法：evaluateJavascript
+      mWebView.evaluateJavascript(script, new ValueCallback<String>() {
+          @Override
+          public void onReceiveValue(String value) {
+          //TODO
+          }
+      });
 
 #### 四，重要方法
 
