@@ -1,6 +1,6 @@
 #### 简单的说，node js 是用JavaScript 语言做服务器开发，相比于流行的服务器语言（PHP、JAVA、C#、Python），node js 选择使用JavaScript语言主要考虑它更加成熟、速度快、性能好、开发人数也很多。
 ##### node.js 服务器开发原因
- 非阻塞模式的IO处理，在高并发情况下可以很好处理资源耗尽问题。
+* 非阻塞模式的IO处理，在高并发情况下可以很好处理资源耗尽问题。
 * 事件驱动、异步编程，为网络服务而设计。JavaScript 匿名函数和闭包特性适合异步编程。
 * 轻量、简单开发配置。
 
@@ -51,11 +51,11 @@
             })
         }
         module.exports.getrequest = getrequest;
+* 数据库连接，以mongodb 数据库为连接对象，推荐使用 mongoose 库，npm install mongooose并且保证package.json 中添加     "mongooose":"^4.4.17"。[代码查看](https://github.com/litonghui/Mobile)，重点关注内容：
 
+        数据配置文件：config.js、mongoose.js，
+        封装文件：config.server.models.js、dbhelper.js
 
-
-
-* 数据库连接
 
 
 ### 未完待续。。。
