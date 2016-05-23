@@ -109,7 +109,7 @@
 
         三，app.js 全局申明：
 
-        var mongoose = require('./config/mongoose');
+        var mongoose = require('./config/mongoose');//指向上文创建的mongoose 文件
         var db = mongoose();
 
 ### 未完待续。。。
