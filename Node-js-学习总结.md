@@ -8,22 +8,33 @@
 ##### node.js 重点概念解析
 ##### node.js 入门开发
 * 文件读取， Node.js 文件系统（fs 模块）模块中的方法均有异步和同步版本，例如读取文件内容的函数有异步的 fs.readFile() 和同步的 fs.readFileSync()。异步的方法函数最后一个参数为回调函数，回调函数的第一个参数包含了错误信息(error)。
+        
+        //----文件读取封装类----- 新建js 文件命名localfile.js，添加如下代码：
 
         var rf = require('fs');
-
         function getfile(_filename,callback){
            rf.readFile('./data/'+_filename,'utf-8',function(err,data){
                if(err){
-                   callback(err);
+                   callback(err);//callback 也是JavaScript 语言特别常用的回调方式。
                }else{
                    callback(data);
                }
            })
         }
-        module.exports.getfile = getfile;
-        //Node.js 通过module.exports向外部导出getfile 方法，提供外部调用。
-        
+        module.exports.getfile = getfile;//Node.js 通过module.exports向外部导出getfile 方法，提供外部调用。
 
+        //----文件读取使用类-----在index.js 添加调用：
+
+        var reader = require('../models/localfile');
+        var router = express.Router();
+        router.use('/config.html?',function(req,res){
+           reader.getfile('config.html',function(result){
+             res.send(result);
+           });
+        });
+        module.exports = router;
+         
+        //简单的例子，通过请求 XXXXXX/config.html? 接口返回 本地 config.html 的文件
 
 
 
