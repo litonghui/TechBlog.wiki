@@ -38,5 +38,24 @@
 
 
 
-* 网络请求
+* 网络请求，Node.js 标准库提供了 http 模块，其中封装了一个高效的 HTTP 服务器和一个简易的HTTP 客户端。但是我推荐一个 request 库，当然需要你npm install request 并且保证package.json 中添加 "request": "^2.69.0"。
+
+        //request 回调函数返回三个参数，error 、response、body   
+        var request = require('request');
+        function getrequest(_url,callback){
+            request(_url, function (error, response, body) {
+                if (!error && response.statusCode == 200) {
+                    callback(body);
+                    console.log(body)
+                }
+            })
+        }
+        module.exports.getrequest = getrequest;
+
+
+
+
 * 数据库连接
+
+
+### 未完待续。。。
