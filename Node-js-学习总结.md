@@ -106,4 +106,10 @@
         }
 
         module.exports.setConfig = setConfig;
+
+        三，app.js 全局申明：
+
+        var mongoose = require('./config/mongoose');
+        var db = mongoose();
+
 ### 未完待续。。。
