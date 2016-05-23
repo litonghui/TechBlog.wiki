@@ -53,9 +53,57 @@
         module.exports.getrequest = getrequest;
 * 数据库连接，以mongodb 数据库为连接对象，推荐使用 mongoose 库，npm install mongooose并且保证package.json 中添加     "mongooose":"^4.4.17"。[代码查看](https://github.com/litonghui/Mobile)，重点关注内容：
 
-        数据配置文件：config.js、mongoose.js，
-        封装文件：config.server.models.js、dbhelper.js
+        一，数据配置文件：config.js、mongoose.js，
 
+        1，首先创建一个文件命名为config.js ,添加代码：
 
+         module.exports = {
+             mongodb :"mongodb://localhost/mobile" //数据库连接url ,有必要可以添加用户名、密码的信息。
+        };
 
+        2，同名目录下创建文件命名mongoose.js ，添加代码
+
+        var mongoose = require('mongoose');
+        var config = require('./config');
+
+        module.exports = function(){
+        var db = mongoose.connect(config.mongodb);//数据库连接
+        require('../models/mongodb/config.server.models.js');//mongodb 是按文件存储，存储需要一定的模型，字段名称和类型，在此处加载
+        return db;
+        }
+
+        二，封装文件：config.server.models.js、dbhelper.js
+
+        1，创建mongodb 存储模型，例如配置模型config，包含字段：title、type、time 。
+
+        var mongoose = require('mongoose');
+
+        var configSchema  = new mongoose.Schema({
+            title:String,
+            type:String,
+            time:Date
+        });
+
+        mongoose.model('Config', configSchema);
+
+        2，创建外部封装模块：
+
+        var mongoose = require('mongoose');
+        var Config = mongoose.model('Config');
+        function setConfig(req,callback){
+            var config = new Config({
+                title:'splash',
+                type:'normal',
+            });
+            config.save(function(err){
+                if (err) {
+                    callback('保存失败');
+                    return;
+                }
+                callback('保存成功');
+                return;
+            })
+        }
+
+        module.exports.setConfig = setConfig;
 ### 未完待续。。。
