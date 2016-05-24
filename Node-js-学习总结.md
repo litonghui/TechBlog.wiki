@@ -15,7 +15,7 @@
 * [下载](https://nodejs.org/en/download/)，根据自己需求选择Window or Mac。
 * 安装,Windows 下载node-v4.3.1-x64.msi ，点击安装，Run->next->Finish。
 * Window 下普通安装不需要环境变量配置，因为node.exe文件安装到C:\Program Files (x86)\nodejs\目录下，并将该目录添加进PATH环境变量。
-* 检测：node -v ，出现：v4.3.1
+* 检测：node -v ，出现：v4.3.1 (版本号不固定)
 
 ##### node.js 重点概念解析
 * 路由
