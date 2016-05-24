@@ -19,6 +19,17 @@
 
 ##### node.js 重点概念解析
 * 路由：HTTP 衍生的方法之一，添加在Express 实例中。对应的方法包括get、post、put、head 等
+          
+        在根路由 (/) 上（应用程序的主页）对 POST 请求进行响应：
+        app.post('/', function (req, res) {
+          res.send('Got a POST request');
+        });
+
+        对 /user 路由的 PUT 请求进行响应：
+        app.put('/user', function (req, res) {
+          res.send('Got a PUT request at /user');
+        });
+
 * 模块
 * ...
 
