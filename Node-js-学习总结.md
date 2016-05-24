@@ -1,8 +1,15 @@
-#### 简单的说，node js 是用JavaScript 语言做服务器开发，相比于流行的服务器语言（PHP、JAVA、C#、Python），node js 选择使用JavaScript语言主要考虑它更加成熟、速度快、性能好、开发人数也很多。
+#### 简单的说，node js 是用JavaScript 语言做服务器开发，相比于流行的服务器语言（PHP、JAVA、C#、Python），node js 选择使用JavaScript语言主要考虑它更加成熟、速度快、性能好、开发人数也很多。其特有闭包和第一类函数。
 ##### node.js 服务器开发原因
 * 非阻塞模式的IO处理，在高并发情况下可以很好处理资源耗尽问题。
 * 事件驱动、异步编程，为网络服务而设计。JavaScript 匿名函数和闭包特性适合异步编程。
 * 轻量、简单开发配置。
+* 闭包：函数可以继承并访问自身被声明的那个作用域的变量。
+
+        var clickCount = 0;
+        document.getElementById('Button').onclick = function(){
+            clickCount +=1;  //匿名函数 function 可以访问clickCount 变量
+        };
+* 第一类函数：函数是第一类对象，可以将函数作为参数传递给其他函数
 
 ##### node.js 安装配置
 * [下载](https://nodejs.org/en/download/)，根据自己需求选择Window or Mac。
