@@ -31,7 +31,9 @@
         });
 
 * Express 是基于Node js 流行的Web框架，迅速化搭建网站，特别是记住WebStorm 迅速开发。[具体查看](http://javascript.ruanyifeng.com/nodejs/express.html)
+* Npm 安装本地且保存到package.json 文件中：npm install --save-dev  serve-static 
 * ...
+
 
 ##### node.js 入门开发
 * 文件读取， Node.js 文件系统（fs 模块）模块中的方法均有异步和同步版本，例如读取文件内容的函数有异步的 fs.readFile() 和同步的 fs.readFileSync()。异步的方法函数最后一个参数为回调函数，回调函数的第一个参数包含了错误信息(error)。
