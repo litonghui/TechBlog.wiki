@@ -30,7 +30,7 @@
           res.send('Got a PUT request at /user');
         });
 
-* 模块
+* Express 是基于Node js 流行的Web框架，迅速化搭建网站，特别是记住WebStorm 迅速开发。[具体查看](http://javascript.ruanyifeng.com/nodejs/express.html)
 * ...
 
 ##### node.js 入门开发
