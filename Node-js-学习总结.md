@@ -101,7 +101,7 @@
 
         二，封装文件：config.server.models.js、dbhelper.js
 
-        1，创建mongodb 存储模型，例如配置模型config，包含字段：title、type、time 。
+        1，创建mongodb 存储模型将数据集合映射到数据库中，例如配置模型config，包含字段：title、type、time 。
 
         var mongoose = require('mongoose');
 
