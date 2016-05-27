@@ -15,3 +15,5 @@ Android Device Policy Administration
 * ***disable-camera*** *停用相机，禁止使用所有设备相机*
 * ***disable-keyguard-features*** *锁屏时警用某些功能*
 * ***set-global-proxy*** *设置设备全局代理，请设置在启动政策的情况下使用设备全局代理。只有第一设备管理员才可设置有效的全局代理*
+
+
