@@ -1,0 +1,1 @@
+##### 最近看到一篇关于设备管理器 [Android Device Policy Administration Tutorial](https://newcircle.com/s/post/1291/android_device_policy_administration_tutorial) 文章，认真拜读一下，学习总结。
