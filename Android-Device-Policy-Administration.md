@@ -16,4 +16,6 @@ Android Device Policy Administration
 * ***disable-keyguard-features*** *锁屏时警用某些功能*
 * ***set-global-proxy*** *设置设备全局代理，请设置在启动政策的情况下使用设备全局代理。只有第一设备管理员才可设置有效的全局代理*
 
+#### Implementation 
+##### &emsp;&emsp; 现在我们知道设备管理器API 中允许用行动操作，来了解内部实现方式，相同于很多公共的Android API，在系统服务中被称为**DevicePolicyManager** ,
 
