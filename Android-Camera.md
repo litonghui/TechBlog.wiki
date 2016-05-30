@@ -82,3 +82,40 @@
                 dlg.cancel();
             }
         });
+###### 4. 回调处理数据
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        if (resultCode == RESULT_OK) {
+            switch (requestCode) {
+                case PHOTO_REQUEST_TAKEPHOTO:                  
+                      startPhotoSave(Uri.fromFile(Utils.createOrOpen(ImageAvatarPath, mImageName)));			
+                    break;
+				default:
+                    break;
+            }
+        }
+        super.onActivityResult(requestCode, resultCode, data);		
+	}
+    /**
+     * 照片存储并显示
+     * @return 
+     */
+      private void  startPhotoSave(Uri uri){
+        ContentResolver resolver = getContentResolver();
+        //照片的原始资源地址
+        try {
+            //使用ContentProvider通过URI获取原始图片
+            Bitmap photo = MediaStore.Images.Media.getBitmap(resolver, uri);
+            if (photo != null) {
+                Bitmap smallBitmap = Utils.zoomBitmap(photo, photo.getWidth() / SCALE, photo.getHeight() / SCALE);
+                photo.recycle();  //释放原始图片占用的内存，防止out of memory异常发生
+                Utils.save(smallBitmap, Bitmap.CompressFormat.PNG, 1, ImageAvatarPath,mImageName);
+                mImageView.setImageBitmap(smallBitmap);
+            }
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+##### &ensp;&ensp;在图片存储时候用到两个方法：zoomBitmap(),save()，分析原因，目前流行照相机拍照产生原始照片相对较大，如果不做相应压缩，很容易造成OOM,所以需要对照片压缩。
