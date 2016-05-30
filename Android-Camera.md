@@ -119,3 +119,44 @@
         }
     }
 ##### &ensp;&ensp;在图片存储时候用到两个方法：zoomBitmap(),save()，分析原因，目前流行照相机拍照产生原始照片相对较大，如果不做相应压缩，很容易造成OOM,所以需要对照片压缩。
+    /**
+     * 压缩图片
+     * @param bitmap 原始图片
+     * @param width 宽度
+     * @param height 高度
+     * @return 压缩结果
+     */
+    public static Bitmap zoomBitmap(Bitmap bitmap, int width, int height) {
+        int w = bitmap.getWidth();
+        int h = bitmap.getHeight();
+        Matrix matrix = new Matrix();
+        float scaleWidth = ((float) width / w);
+        float scaleHeight = ((float) height / h);
+        matrix.postScale(scaleWidth, scaleHeight);
+        Bitmap newbmp = Bitmap.createBitmap(bitmap, 0, 0, w, h, matrix, true);
+        if (null != bitmap && !bitmap.isRecycled()) {
+            bitmap.recycle();
+        }
+        return newbmp;
+    }
+
+    public static String save(
+            Bitmap bitmap,
+            Bitmap.CompressFormat format,
+            int quality, File destFile) {
+
+        try {
+            FileOutputStream out = new FileOutputStream(destFile);
+
+            if (bitmap.compress(format, quality, out)) {
+                out.flush();
+                out.close();
+            }
+            return destFile.getAbsolutePath();
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
