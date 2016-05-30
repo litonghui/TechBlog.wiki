@@ -10,3 +10,16 @@
     <uses-permission android:name="android.permission.MOUNT_UNMOUNT_FILESYSTEMS" />
     <!-- 往SDCard写入数据权限 -->
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+##### AlertDialog 弹窗选择：照相和相册
+        final AlertDialog dlg = new AlertDialog.Builder(this).create();
+        dlg.show();
+
+        Window window = dlg.getWindow();
+        // 设置窗口的内容页面,shrew_exit_dialog.xml文件中定义view内容
+        window.setContentView(R.layout.alertdialog);
+
+        TextView tv_paizhao = (TextView) window.findViewById(R.id.tv_content1);
+        tv_paizhao.setText("拍照");
+
+        TextView tv_xiangce = (TextView) window.findViewById(R.id.tv_content2);
+        tv_xiangce.setText("相册");
