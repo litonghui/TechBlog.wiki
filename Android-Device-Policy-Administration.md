@@ -50,3 +50,4 @@ Android Device Policy Administration
 	}
 	public void onEnabled(Context context, Intent intent) {
 	}
+### 未完待续。。。
