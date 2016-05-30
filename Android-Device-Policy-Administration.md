@@ -17,5 +17,5 @@ Android Device Policy Administration
 * ***set-global-proxy*** *设置设备全局代理，请设置在启动政策的情况下使用设备全局代理。只有第一设备管理员才可设置有效的全局代理*
 
 #### Implementation 
-##### &emsp;&emsp; 现在我们知道设备管理器API 中允许用行动操作，来了解内部实现方式，相同于很多公共的Android API，在系统服务中被称为**DevicePolicyManager** ,
+##### &emsp;&emsp; 设备管理器API 中允许如上操作，它内部实现方式，类似于许多公共AndroidAPIs,DevicePolicyManager 公开一部函数，作为底层系统服务，称为DevicePolicyManagerService，相似许多系统服务，DevicePolicyManagerService 以系统用户启动运行在系统进程中，同时享有很多Android 特殊权限。同时又区别于很多系统服务，它被授予确定特殊权限，例如在第三方软件修改锁屏密码，不需要申请特殊系统权限 。
 
