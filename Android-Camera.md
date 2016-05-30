@@ -39,7 +39,7 @@
         } else
             return false;
     }
-###### 2.  创建存储文件
+###### 2.  创建存储文件 和 以时间命名文件名
     /**
      *  创建照片存储绝对路径
      * @param filePath 文件路径
@@ -54,3 +54,31 @@
         File destFile = new File(dir, fileName);
         return destFile;
     }
+    /**
+     * 获取当前时间
+     * @return 
+     */
+    @SuppressLint("SimpleDateFormat")
+    public static  String getNowTime() {
+        Date date = new Date(System.currentTimeMillis());
+        SimpleDateFormat dateFormat = new SimpleDateFormat("MMddHHmmssSS");
+        return dateFormat.format(date);
+    }
+
+###### 3.  调起照相机
+        tv_paizhao.setOnClickListener(new View.OnClickListener() {
+            @SuppressLint("SdCardPath")
+            public void onClick(View v) {
+                if (Utils.hasCamera(mActivity)) {
+                    mImageName = Utils.getNowTime() + ".png";
+                    Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+                    // 指定调用相机拍照后照片的储存路径
+                    intent.putExtra(MediaStore.EXTRA_OUTPUT,
+                            Uri.fromFile(Utils.createOrOpen(ImageAvatarPath, mImageName)));
+                    startActivityForResult(intent, PHOTO_REQUEST_TAKEPHOTO);
+                } else {
+                    Toast.makeText(mActivity, "No Find Camera !", Toast.LENGTH_SHORT).show();
+                }
+                dlg.cancel();
+            }
+        });
