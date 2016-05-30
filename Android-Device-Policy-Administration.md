@@ -41,4 +41,12 @@ Android Device Policy Administration
              --snip--
         </manifest>
 
-##### &emsp;&emsp; Android SDK 提供一个系统广播android.app.admin.DeviceAdminReceiver 用户继承，定义回调方法用于重写，onEnabled()、onDisabled()通知管理设备是否可用。isAdminActive() 方法判断是否激活为设备管理应用。设备激活为管理管理不能自己实现，系统弹出一个页面用户请求确认。对于已经激活为设备管理可以调用removeActiveAdmin()取消申明。
+##### &emsp;&emsp; Android SDK 提供一个系统广播android.app.admin.DeviceAdminReceiver 用户继承，定义回调方法用于重写，onEnabled()、onDisabled()通知管理设备是否可用。isAdminActive() 方法判断是否激活为设备管理应用。设备激活为管理管理不能自己实现，系统弹出一个页面用户请求确认。对于已经激活为设备管理可以调用removeActiveAdmin()取消以激活的设备。
+
+    public class MyDeviceAdminReceiver extends DeviceAdminReceiver {
+	@Override
+	public void onReceive(Context context, Intent intent) {
+		super.onReceive(context, intent);
+	}
+	public void onEnabled(Context context, Intent intent) {
+	}
