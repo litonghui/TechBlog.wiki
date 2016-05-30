@@ -2,14 +2,14 @@
 ===================
 
 #####  申请权限，在AndroidManifest 申明权限，包括获取照相机权限，文件(图片)存储读写权限。
-    <!-- 照相机权限 -->
-    <uses-permission android:name="android.permission.CAMERA" />
-    <!-- 用于读取手机当前的状态-->
-    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
-    <!-- 写入扩展存储，向扩展卡写入数据，用于写入离线定位数据-->
-    <uses-permission android:name="android.permission.MOUNT_UNMOUNT_FILESYSTEMS" />
-    <!-- 往SDCard写入数据权限 -->
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+        <!-- 照相机权限 -->
+        <uses-permission android:name="android.permission.CAMERA" />
+        <!-- 用于读取手机当前的状态-->
+        <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+        <!-- 写入扩展存储，向扩展卡写入数据，用于写入离线定位数据-->
+        <uses-permission android:name="android.permission.MOUNT_UNMOUNT_FILESYSTEMS" />
+        <!-- 往SDCard写入数据权限 -->
+        <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 ##### AlertDialog 弹窗选择：照相和相册
         final AlertDialog dlg = new AlertDialog.Builder(this).create();
         dlg.show();
@@ -23,3 +23,34 @@
 
         TextView tv_xiangce = (TextView) window.findViewById(R.id.tv_content2);
         tv_xiangce.setText("相册");
+##### 拍照功能
+###### 1. 判断照相机：
+    /**
+     * 判断系统是否可以启动相机
+     * @return true 表示有照相机，false 表示没有照相机
+     */
+    public static boolean hasCamera(Activity activity) {
+        if (null != activity && !activity.isFinishing()) {
+            PackageManager packageManager = activity.getPackageManager();
+            Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+            List<ResolveInfo> infos = packageManager.queryIntentActivities(
+                    intent, PackageManager.MATCH_DEFAULT_ONLY);
+            return infos != null ? infos.size() > 0 : false;
+        } else
+            return false;
+    }
+###### 2.  创建存储文件
+    /**
+     *  创建照片存储绝对路径
+     * @param filePath 文件路径
+     * @param fileName 照片名字
+     * @return 照片绝对路径
+     */
+    public static File createOrOpen(String filePath,String fileName) {
+        File dir = new File(filePath);
+        if (!dir.exists()) {
+            dir.mkdirs();
+        }
+        File destFile = new File(dir, fileName);
+        return destFile;
+    }
