@@ -5,5 +5,6 @@
 ##### &ensp;&ensp;虽然系统服务是Android OS 函数在核心功能，但是他们不会直接暴漏在framework层，而是通过一个管理类去通信。有代表性是，每一个管理者都会被相当于系统服务作为依赖，例如BluetoothManager 代表是 BluetoothManagerService.
 ### System Services
 ###### _&ensp;&ensp; The layers introduced up until now make up the plumbing necessary to implement the core of Android—system services. System services (79 as of version 4.4) implement most of the fundamental Android features, including display and touch screen support, telephony, and network connectivity. Most system services are implemented in Java; some fundamental ones are written in native code._
+##### &ensp;&ensp; 系统服务是Android核心，引入很多基本Android 特性，包括显示、屏幕触摸、电话、网络连接。很多系统服务属于java 层，一部分属于native层。
 ###### _&ensp;&ensp; With a few exceptions, each system service defines a remote interface that can be called from other services and applications. Coupled with the service discovery, mediation, and IPC provided by Binder, system services effectively implement an object-oriented OS on top of Linux._
-###### _&ensp;&ensp; Let’s look at how Binder enables IPC on Android in detail, as this is one of the cornerstones of Android’s security model._
+##### &ensp;&ensp; 一些特殊，这些系统服务被定义为一个远程接口为其他服务和应用调用，通过Binder 对服务解耦、调解，通信，系统服务被引入作为Linux顶层系统
