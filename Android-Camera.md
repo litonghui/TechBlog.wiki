@@ -160,3 +160,33 @@
         }
         return null;
     }
+##### 相册选择
+###### 1 ，创建存储文件 和 以时间命名文件名 同上
+###### 2 ，调起相册选择图片
+        tv_xiangce.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                mImageName = Utils.getNowTime() + ".png";
+                Intent intent = new Intent(Intent.ACTION_PICK, null);
+                intent.setDataAndType(
+                        MediaStore.Images.Media.EXTERNAL_CONTENT_URI, "image/*");
+                startActivityForResult(intent, PHOTO_REQUEST_GALLERY);
+
+                dlg.cancel();
+            }
+        });
+###### 3，接收图片选择回调
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        if (resultCode == RESULT_OK) {
+            switch (requestCode) {
+                case PHOTO_REQUEST_GALLERY:
+                    if(data != null) {
+                            startPhotoSave(data.getData());// 方法同上
+                    }
+                    break; 
+				default:
+                    break;
+            }
+        }
+        super.onActivityResult(requestCode, resultCode, data);		
+	}
