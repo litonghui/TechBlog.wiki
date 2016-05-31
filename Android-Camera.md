@@ -190,3 +190,19 @@
         }
         super.onActivityResult(requestCode, resultCode, data);		
 	}
+#####  &ensp;&ensp;通过上面方法可以完成简单的图片选择功能，但是细节优化还值得注意，比如，通过照相和相册选择图片之后，可以对图片做裁剪；因为调用照相机相当于启动新的Activity，个别手会出现销毁栈顶Activity，也就意味着照片选择完成之后无法预览显示，需要借助onSaveInstanceState、onRestoreInstanceState 方法做保存。
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        if (mImageName != null) {
+            outState.putSerializable(EXTRA_RESTORE_PHOTO, mImageName);
+        }
+    }
+
+    @Override
+    protected void onRestoreInstanceState(Bundle savedInstanceState) {
+        super.onRestoreInstanceState(savedInstanceState);
+        mImageName = (String) savedInstanceState.getSerializable(EXTRA_RESTORE_PHOTO);
+    }
+######  &ensp;&ensp; 如果想测试不用上门两个方法是否可以造成影响，可以在如图一，选择不保留当前活动，测试是否显示正常。
+![图一](https://github.com/litonghui/StreamMedia/blob/master/resource/destory_activity.png)
