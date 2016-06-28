@@ -21,6 +21,18 @@
       gift_fragment_main.xml
 ##### &emsp; &emsp;&emsp;2.1.3 Dialog layout: {module_name}_ dialog_{名称}
 ##### &emsp; &emsp;&emsp;2.1.4 列表项布局命名：{module_name}_ list_item _{名称}
-##### &emsp; &emsp;&emsp;2.1.
-      
+##### &emsp; &emsp;&emsp;2.1.5 包含项布局命名：include_{名称}
+      incliude_head.xml
+##### &emsp; &emsp;&emsp;2.1.6 adapter 子布局
+      gift_item_order.xml
+##### &emsp; &emsp;&emsp;2.1.7 widget layout： {module_name}_ widget_{名称}
+      gift_widget_shopping_detail.xml
+##### &emsp; &emsp;2.2 drawable 命名，位于res/drawable 路径下
+##### &emsp; &emsp;&emsp;2.2.1 图标命名：ic_ {module_name}_ {名称}_{状态}
+      ic_crm_app_press.png
+##### &emsp; &emsp;&emsp;2.2.2 背景图片命名： bg_ {module_name}_{名称} _{状态}
+      bg_crm_navbar_highlight_normal.9.png
+##### &emsp; &emsp;&emsp;2.2.3 selector drawable文件命名，建议将selector放在前面，方便IDE自动提示功能使用
+      selector_ic_widget_shopping_detail.xm
+
 
