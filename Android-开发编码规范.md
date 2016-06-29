@@ -37,8 +37,8 @@
 ####未完待续......
 ####参考文献：
 ##### &emsp;[Android编码规范 github-wiki 南京邮电大学移动互联网俱乐部](https://github.com/mmclub/wiki/wiki/Android%E7%BC%96%E7%A0%81%E8%A7%84%E8%8C%83)
-##### &emsp;[最佳实践之Android代码规范](http://www.androidchina.net/2141.html)
-##### &emsp;[Android研发规范 csdn博客 IT_xiao小巫](http://blog.csdn.net/wwj_748/article/details/42347283)
-##### &emsp;[Google Java编程风格指南 * 【英文版】](http://www.hawstein.com/posts/google-java-style.html)
-##### &emsp;感谢禹哥分享
+##### &emsp;1，[最佳实践之Android代码规范](http://www.androidchina.net/2141.html)
+##### &emsp;2，[Android研发规范 csdn博客 IT_xiao小巫](http://blog.csdn.net/wwj_748/article/details/42347283)
+##### &emsp;3，[Google Java编程风格指南 * 【英文版】](http://www.hawstein.com/posts/google-java-style.html)
+##### &emsp; 感谢禹哥分享
 
