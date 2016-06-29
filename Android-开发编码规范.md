@@ -34,7 +34,7 @@
       bg_crm_navbar_highlight_normal.9.png
 ##### &emsp; &emsp;&emsp;2.2.3 selector drawable文件命名，建议将selector放在前面，方便IDE自动提示功能使用
       selector_ic_widget_shopping_detail.xm
-####未完待续：
+####未完待续......
 ####参考文献：
 ##### &emsp;[Android编码规范 github-wiki 南京邮电大学移动互联网俱乐部](https://github.com/mmclub/wiki/wiki/Android%E7%BC%96%E7%A0%81%E8%A7%84%E8%8C%83)
 ##### &emsp;[最佳实践之Android代码规范](http://www.androidchina.net/2141.html)
