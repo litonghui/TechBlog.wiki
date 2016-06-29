@@ -9,9 +9,12 @@
 ###### &emsp;&emsp; 1，在Android 6.0 对系统权限需要申请，READ_PHONE_STATE 被列为危险权限，如果冒然使用该权限只查询IMEI有点大材小用，用户也不一定授权，所以IMEI会不好获取。
 ###### &emsp;&emsp; 2，TELEPHONY_SERVICE 对于平板、电视等Android系统设备不一定能获得。
 ###### &emsp;&emsp; 3，系统bug可能获取不到IMEI信息
-#### &emsp; 2，ANDROID_ID
+#### &emsp; 2，ANDROID_ID 设备首次启动系统会随机生成一个64位的数字，并把这个数字以16进制字符串的形式保存下来，如果手机出厂化，会重新生成一个设备号。
 ##### &emsp;&emsp; 获取方式
        Settings.System.getString(mContext.getContentResolver(), Settings.System.ANDROID_ID
+##### &emsp;&emsp; ANDROID_ID 特点
+###### &emsp;&emsp; 1，相比IMEI而言获取的方式和途径相对而言比较容易
+###### &emsp;&emsp; 2，由于厂商之间各自的需求，Android_id 获取不一定正确，有可能和IMEI相同，也有可能会有重复的，不能有效区分唯一设备信息。
 #### &emsp; 3，MAC
 #### &emsp; 4，UUID
 
