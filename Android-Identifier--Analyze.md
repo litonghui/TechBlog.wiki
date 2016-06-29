@@ -20,7 +20,9 @@
        WifiManager wifi = (WifiManager) context.getSystemService(Context.WIFI_SERVICE);
        String mac = wifi.getConnectionInfo().getMacAddress();
 ##### &emsp;&emsp; MAC 通过wifi或者蓝牙获取需要设备支持wifi和蓝牙，并且保证打开
-#### &emsp; 4，UUID
+#### &emsp; 4，UUID (Universally Unique Identifier)全局唯一标识符,是指在一台机器上生成的数字，它保证对在同一时空中的所有机器都是唯一的，是由一个十六位的数字组成,表现出来的形式。
+##### &emsp;&emsp; 获取方式
+       UUID.randomUUID().toString()是javaJDK提供的一个自动生成主键的方法.
 
 
 
