@@ -15,7 +15,11 @@
 ##### &emsp;&emsp; ANDROID_ID 特点
 ###### &emsp;&emsp; 1，相比IMEI而言获取的方式和途径相对而言比较容易
 ###### &emsp;&emsp; 2，由于厂商之间各自的需求，Android_id 获取不一定正确，有可能和IMEI相同，也有可能会有重复的，不能有效区分唯一设备信息。
-#### &emsp; 3，MAC
+#### &emsp; 3，MAC使用手机Wifi或蓝牙的MAC地址作为设备标识
+##### &emsp;&emsp; 获取方式
+       WifiManager wifi = (WifiManager) context.getSystemService(Context.WIFI_SERVICE);
+       String mac = wifi.getConnectionInfo().getMacAddress();
+##### &emsp;&emsp; MAC 通过wifi或者蓝牙获取需要设备支持wifi和蓝牙，并且保证打开
 #### &emsp; 4，UUID
 
 
