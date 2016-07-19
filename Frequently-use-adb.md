@@ -13,6 +13,9 @@
 ###### adb shell am start -a android.intent.action.CALL -d tel:182xxxxxxxx 调用拨号键盘打电话。
 #### 6，adb shell dumpsys activity|findstr top-activity
 ###### 获取运行在前台的应用，使用场景，查看当前堆栈所有应用。ZB指数4星
-
+#### 7, adb shell getprop ro.product.model 
+###### 查看手机型号。 输出结果：ATH-AL00 (荣耀7i )
+#### 8，adb shell screenrecord /sdcard/xxx.mp4
+###### 录制屏幕，以mp4 格式保存到 /sdcard ,需要停止时按Ctrl+c ,
 
 ##未完待续。。。
