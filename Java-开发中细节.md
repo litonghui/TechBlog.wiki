@@ -12,3 +12,19 @@ _**`Arrays.asList(new int[] { 1, 2 }) 转换错误，打印结果[[I@5f154718]�
 _**`Arrays.asList(ArrayUtils.toObject(new int[] { 1, 2 })); 正确结果  [1, 2]  `**_ 
 
 **其中[ArrayUtils](http://commons.apache.org/proper/commons-lang/download_lang.cgi) jar 需要下载**
+## （一）遍历collection的同时删除元素
+#### 在从任何Collection（例如Map、Set或List）中删除对象时,总要使用Iterator的remove方法
+            for (JunkInfo info : junkGroupDelete.mChildrenMap.values()){
+                if(junkGroupOriginal.mChildrenMap.get(info.mPath)!=null){
+                    junkGroupDelete.mChildrenMap.remove(info.mPath);
+                }
+            }
+#####如上代码，在遍历Map 删除里面元素，抛出ConcurrentModificationException异常，究其原因是java对集合的并发保护策略，简称fail-fast机制。正确做法如下：
+           Iterator iterator = junkGroupDelete.mChildrenMap.keySet().iterator();
+            while (iterator.hasNext()) {
+                String path = (String) iterator.next();
+                if(junkGroupOriginal.mChildrenMap.get(path)!=null){
+                    iterator.remove();       //这行代码是关键。
+                    junkGroupDelete.mChildrenMap.remove(path);
+                }
+            }
