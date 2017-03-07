@@ -32,3 +32,4 @@ ActivityCompat.shouldShowRequestPermissionRationale()
 ###4，	建议
 #####1，	如果软件运行，被撤销权限，会造成crash，及时做好权限兼容问题
 #####2，	在为适配权限之前targetSdkVersion 不要设置为23
+#####3，        设计方案，MainActivity extend CheckPermissionsActivity extend BaseActivity在 CheckPermissionsActivity onResum()检查权限
