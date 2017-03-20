@@ -1,6 +1,6 @@
 # Take care of Glide
-###在最近开发工程中使用到了[Glide](https://github.com/bumptech/glide),当然主要原因是Google推荐的图片加载库，专注于流畅的滚动，但是开发中也遇到了一下问题，可以引起注意。
-####1，onResourceReady not called：出现场景，url对应的图片太大，特别是长图时候。具体原因是未声明图片的长度和宽度。详查[Glide Issues](https://github.com/bumptech/glide/issues/618)
+### 在最近开发工程中使用到了[Glide](https://github.com/bumptech/glide),当然主要原因是Google推荐的图片加载库，专注于流畅的滚动，但是开发中也遇到了一下问题，可以引起注意。
+#### 1，onResourceReady not called：出现场景，url对应的图片太大，特别是长图时候。具体原因是未声明图片的长度和宽度。详查[Glide Issues](https://github.com/bumptech/glide/issues/618)
 
     Glide.with(this).load(url).placeholder(R.drawable.default).into(new SimpleTarget<GlideDrawable>() {
                 @Override
@@ -8,8 +8,17 @@
                     mLargeIv.setImage(resource);
                 }
             });
-#####仅供参考解决方案：Glide 和 OkHttp,Volley等集成网络栈方式，下载图像再显示。下载时候声明图片的长度和宽度
-####2. Glide 显示 Gif 
+##### 仅供参考解决方案：Glide 和 OkHttp,Volley等集成网络栈方式，下载图像再显示。下载时候声明图片的长度和宽度
+##### 或使用Glide downloadOnly下载缓存资源,例如：
+
+    Glide.with(getApplicationContext())
+                                .load(imageEntity.image).downloadOnly(new SimpleTarget<File>() {
+                            @Override
+                            public void onResourceReady(File resource, GlideAnimation<? super File> glideAnimation) {
+                                piv.setImage(new FileBitmapDecoderFactory(resource));
+                            }
+                        });
+#### 2. Glide 显示 Gif 
 
     Glide.with(context).load(gifUrl).asGif().error(R.drawable.default).into(imageViewGif);
 
