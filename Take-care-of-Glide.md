@@ -25,7 +25,7 @@
     Glide.with(context).load(gifUrl).asBitmap().into( imageViewGifAsBitmap );
 ##### 其中asGif()用于检测是否为gif ,并显示，但是遇到非gif就会出现问题；asBitmap()会获取gif 第一帧显示，所有最好用的方式还是直接如下，当然建议增加placeholder 因为gif一般比较大，网络不佳显示缓慢需要占位。
     Glide.with(context).load(gifUrl).placeholder(R.drawable.cupcake).error(R.drawable.default).into(imageViewGif );
-####3. Glide clearMemory 和 clearDiskCache，需要注意的是clearDiskCache需要子线程中调用。context 使用getApplicationContext()，防止activity未被销毁造成泄露。
+#### 3. Glide clearMemory 和 clearDiskCache，需要注意的是clearDiskCache需要子线程中调用。context 使用getApplicationContext()，防止activity未被销毁造成泄露。
     Glide.get(getApplicationContext()).clearMemory();
         new Thread() {
             @Override
