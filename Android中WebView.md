@@ -97,5 +97,13 @@
 
 #### 六，WebView 缓存
 #### 七，容错处理
+#### 八，Release 混淆
+##### Js在调用Native 方法，如果该方法被混淆会调用失败，需要客户端在混淆配置中,具体如下：
+        -keepattributes *Annotation*
+        -keepattributes *JavascriptInterface*
+        -keepclassmembers class * {
+            @android.webkit.JavascriptInterface <methods>;
+        }
+
 
 ### 未完待会...
