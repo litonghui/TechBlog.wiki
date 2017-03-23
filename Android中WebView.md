@@ -90,6 +90,29 @@
 
         public void onProgressChanged(WebView view, int newProgress) {} //显示更新加载进度
 
+* [DownloadListener](https://developer.android.com/reference/android/webkit/DownloadListener.html)检测来自H5的下载，通过监听下载可以启动浏览器下载或者拦截Url 本地下载：
+
+        mWebView.setDownloadListener(new DownloadListener() {
+            @Override
+            public void onDownloadStart(String url, String userAgent, String contentDisposition, String mimetype, long contentLength) {
+                if(!TextUtils.isEmpty(url)&& Utils.isApk(url)) {
+                    MyDownloadManager.getInstance().add(url);
+                    Toast.makeText(mContext, "正在下载...", Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
+
+        或者启动浏览器下载：
+
+        mWebView.setDownloadListener(new DownloadListener() {
+            @Override
+            public void onDownloadStart(String url, String userAgent, String contentDisposition, String mimetype, long contentLength) {
+                    Uri uri = Uri.parse(url);  
+                    Intent intent = new Intent(Intent.ACTION_VIEW, uri);  
+                    startActivity(intent);  
+            }
+        });
+
 #### 五，开发注意问题
 
 * 内存泄露，造成ANR
