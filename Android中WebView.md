@@ -127,6 +127,20 @@
         -keepclassmembers class * {
             @android.webkit.JavascriptInterface <methods>;
         }
+#### 九，网络图片加载策略
+##### Html代码下载到WebView 后，webkit 开始解析网页各个节点，对于外部文件或者脚本文件会异步网络请求下载文件，解析image 节点，也势必会发起网络请求下载相应的图片，网络情况较差的情况下，过多的网络请求会造成带宽紧张，影响到css和js加载完成时间，造成loading过久。解决方法是高速webview先不要自动加载图片，等页面finish后再发起图片加载
+            // 加快HTML网页加载完成速度
+            if (Build.VERSION.SDK_INT >= 19) {
+                 webSettings.setLoadsImagesAutomatically(true);
+            } else {
+                 webSettings.setLoadsImagesAutomatically(false);
+           }
 
-
+           @Override
+           public void onPageFinished(WebView view, String url) {
+               super.onPageFinished(view, url);
+               if (!view.getSettings().getLoadsImagesAutomatically()) {
+                   view.getSettings().setLoadsImagesAutomatically(true);
+               }
+           }
 ### 未完待会...
