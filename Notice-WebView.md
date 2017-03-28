@@ -18,7 +18,7 @@
                 android:gravity="center"
                 android:visibility="invisible"/>
     </FrameLayout>
-#### 2. WebView的goback()方法bug。
+#### 2. WebView的goback()方法bug。[参考1](https://bugs.chromium.org/p/chromium/issues/detail?id=481570)、[参考2](https://code.google.com/p/android/issues/detail?id=66337)
 ##### 1）Android webview goback not refresh , 造成标题无发更新，例如：
         mWebView.setWebChromeClient(new WebChromeClient() {
             @Override
