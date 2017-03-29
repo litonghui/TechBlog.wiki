@@ -48,6 +48,7 @@
                 }
             }
          }
+##### 特别注意view.getTitle();方法在魅族4手机上，拿到的是整个网址，对于这种行为我们只能遇坑添坑，if (!TextUtils.isEmpty(title) && !title.contains("http"))。
 ##### 1）Android webview loadUrl(mUrl) 与 goback() 冲突，简单解释遇到问题：客户端在开发加载H5 页面时候做了一个加载失败重试机制，在断网或者其他情况下加载H5失败会自定义按钮点击重试，调用mWebView.loadUrl(mUrl)方法，当然下次失败之后也可以点击调用该方法，在小米4手机上出现一个问题，连续点击n次之后，点击back键调用goback() 方法，需要点击n次back键才能推出，意味着失败的加载也被扔进加载队列中，着实不解。
         mLoadView.setReloadDataListener(new ReloadDataListener() {
             @Override
