@@ -66,3 +66,19 @@
           return super.onKeyDown(keyCode, event);
        }
 ##### 解决方案，在每次重试前可以mWebView.clearHistory();清空失败队列。同时加个标记，onReceivedError 方法标记未true,在onKeyDown 方法中 &&mError使用。 
+#### 3. Activity 加载WebView 播放视频，在部分手机点击back()键之后发现视频还在播放，点击第二个视频，出现双频道播放，调研解决方案如下，其中[autoPause()](https://github.com/litonghui/TechBlog/wiki/WebView-Video-Play)：
+    @Override
+    protected void onPause() {
+        super.onPause();
+        autoPause()
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if(mWebView!=null) {
+            mWebView.removeAllViews();
+            mWebView.destroy();
+            mWebView = null;
+        }
+    }
