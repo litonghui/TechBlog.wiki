@@ -42,3 +42,18 @@
     }
 
 ###### 补充解释，采用上述方法的原因，在调用网络切换弹窗时候想到了js 的重写 confirm() 和 alter()，但是测试放心当调用：mWebView.loadUrl(“javascript:confirm()”) ,如果视频已经播放会造成视频重新从头开始。不符合用户习惯，如果用户选择继续播放不能从当前位置接着播放。
+##### 3).有个想法希望在Webview打开页面后自动播放视频，出现如下问题，
+      Failed to execute 'play' on 'HTMLMediaElement': API can only be initiated by a user gesture
+##### 通过查找发现webview，发现webSettings 的 setMediaPlaybackRequiresUserGesture() 默认是true
+
+    /**
+     * Sets whether the WebView requires a user gesture to play media.
+     * The default is true.
+     *
+     * @param require whether the WebView requires a user gesture to play media
+     */
+    public abstract void setMediaPlaybackRequiresUserGesture(boolean require);
+##### 解决方法：
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR1) {
+            webSettings.setMediaPlaybackRequiresUserGesture(false);
+    }
