@@ -21,3 +21,13 @@
     at android.view.View.setBackgroundResource(View.java:7533)
     at com.androidtool.CleanReportActivity.addMoreNewsBtn(CleanReportActivity.java:274)
 ###### 这个crash有点不可理解的是.9图出现在drawable-xhdpi-v4 文件夹下，甚是不可思议，[查阅相关资料](http://stackoverflow.com/questions/33000239/why-android-4-2-will-try-to-fetch-resource-from-drawable-xhdpi-v4)，解释drawable-v4 for API 4-14, 低版本手机出现资源被归类到-v4包下；至于归到-v4包下缺没有找到，原因大概是图片太小 1像素，在density特别低的手机上解析宽高 为0了。
+    android.content.res.Resources$NotFoundException: String resource ID #0x7f060019
+                                                    at android.content.res.Resources.getText(Resources.java:522)
+                                                    at android.widget.TextView.setText(TextView.java:3903)
+                                                    at com.androidtool.news.a.a(ChannelAdapter.java:312)
+                                                    at android.support.v7.widget.dh.a(RecyclerView.java:5471)
+                                                    at android.support.v7.widget.dh.b(RecyclerView.java:5504)
+                                                    at android.support.v7.widget.dx.a(RecyclerView.java:4741)
+                                                    at android.support.v7.widget.dx.c(RecyclerView.java:4617)
+                                                    at android.support.v7.widget.ch.a(LinearLayoutManager.java:1994)
+###### 查看crash定位到位置，发现是strings.xml 声明的字符串未找到，奔溃发生在一款480*800 的手机上面，其他大屏手机OK，最终查到结果发现strings.xml 被错放在values-hdpi-1208x720 文件夹下，造成小屏幕手机资源未找到crash。
