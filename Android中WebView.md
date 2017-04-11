@@ -76,9 +76,15 @@
         }  // 页面开始加载，可以设置加载动画 
 
         public boolean shouldOverrideUrlLoading(WebView view, String url) {
-            view.loadUrl(url);
-            return true;  // 返回true，webview 处理url 根据程序执行，例如web 页面的连接，点击之后调起自己activity，而不是webview 直接转到连接的页面
-        }  // 使用 Webview 加载网页,如果不设置会选择浏览器打开网页。
+           if (Uri.parse(url).getHost().equals("www.example.com")) {
+            // This is my web site, so do not override; let my WebView load the page
+            return false; // 避免重定向问题，需要 return false
+           }
+           // Otherwise, the link is not for a page on my site, so launch another Activity that handles URLs
+           Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+           startActivity(intent);
+          return true;
+        }
 
         onPageFinished(WebView view, String url)
 
