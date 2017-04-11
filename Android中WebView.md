@@ -69,7 +69,7 @@
 #### 四，重要方法
 
 
-* [WebViewClient](https://developer.android.com/reference/android/webkit/WebViewClient.html)，从自带方法中，可以理解为在页面加载过程中请求时间，处理通知等.
+* [WebViewClient](https://developer.android.com/reference/android/webkit/WebViewClient.html)，从自带方法中，可以理解为在页面加载过程中请求时间，处理通知等.[重定向](http://www.jcodecraeer.com/a/anzhuokaifa/androidkaifa/2015/0723/3218.html)、[WebSite](https://developer.android.com/guide/webapps/webview.html#HandlingNavigation)
 
         public void onPageStarted(WebView view, String url, Bitmap favicon){ 
            super.onPageStarted(view, url, favicon);
