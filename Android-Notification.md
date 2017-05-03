@@ -1,0 +1,2 @@
+### Android 手机通过通知提高日活增加应用的新鲜度是很有帮助的，但是Android手机同时支持开启和关闭通知，但是设置关闭之后就无法接收通知，为了更好的提高日活增加新鲜度，可以判断是否关闭通知，提示用户打开通知。
+![Notification_enable](https://github.com/litonghui/TechBlog/blob/master/notification_enable.png)
