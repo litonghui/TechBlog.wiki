@@ -9,3 +9,17 @@
       query('SELECT * FROM students where number = 1'，function(result){
            do_with(result);
       })
+## node js 模块：
+### 1. 加载模块
+###### 通过文件路径引用模块，在进程启动时预先加载，这些模块可能是第三方或者自己创建模块，其中users 会作为对象暴露给JavaScript，调用其中函数。
+     var bodyParser = require('body-parser');
+     var users = require('./routes/users');
+### 2. 导出模块
+###### 通过对可重要模块封装将类、对象、函数作为公共模块暴露给JavaScript调用
+    function md5 = function(params, key) {
+        let _params = filter(params);
+        let signStr = createLinkString(dictSort(_params));
+        signStr += key;
+        return crypto.createHash('md5').update(signStr, 'utf8').digest('hex');
+    };
+    exports.md5 = md5;
