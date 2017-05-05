@@ -27,4 +27,14 @@
 ## node js 中间件
 #### 函数能够访问请求对象 (req)、响应对象 (res) 以及应用程序的请求/响应循环中的下一个中间件函数。
 ### 1. express 中间件允许基于HTTP 方法和 URL执行不同任务定义路由表，应用程序是用应用层中间件、路由器层中间件、错误处理中间件等。
-#### 应用层中间件 
+#### 应用层中间件 使用app.use() 和 app.METHOD() 函数将应用层中间件绑定到应用程序对象的实例，use不区分HTTP请求方法；METHOD 为http方法的get、post 等。
+    router.get('/', function(req, res, next) {
+      res.render('index', { title: 'Express' });
+    });
+
+    router.use('/photo',function(req,res){
+        var page = req.param('page');
+        photoprovider.getPhones(page,function(result){
+            parsers.resultProc(req,result,res)
+        });
+    });
