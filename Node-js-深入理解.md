@@ -23,3 +23,4 @@
         return crypto.createHash('md5').update(signStr, 'utf8').digest('hex');
     };
     exports.md5 = md5;
+#### module.exports 表示模块向所需脚本导出对象，也可以通过module.exports.md5 导出函数。
