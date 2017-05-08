@@ -3,4 +3,4 @@
 ##### 1. 文件是私有的，接收file://Uri的app无法访问该文件。
 ##### 2. 在Android6.0之后引入运行时权限，如果接收file://Uri的app没有申请READ_EXTERNAL_STORAGE权限，在读取文件时会引发崩溃。
 
-#### 解决方案，用FileProvider 的content:// Uri 代替
+#### 解决方案，用[FileProvider](https://developer.android.com/reference/android/support/v4/content/FileProvider.html) 的content:// Uri 代替
