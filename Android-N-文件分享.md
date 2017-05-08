@@ -32,3 +32,37 @@ paths中可以定义以下子节点
     external-path            Environment.getExternalStorageDirectory()
     external-files-path	 Context.getExternalFilesDir(null)
     external-cache-path	 Context.getExternalCacheDir()
+
+生成 Content URI 方式如下：
+
+    File imagePath = new File(getContext().getFilesDir(), "images");
+    File newFile = new File(imagePath, "default_image.jpg");
+    Uri contentUri = getUriForFile(getContext(), "com.mydomain.provider", newFile);
+
+最后生成的 Content URI 为
+
+    content://com.domain.example.provider/images/default_image.jpg.
+
+代码示例：
+
+    Intent intent = new Intent();
+    intent.setAction(MediaStore.ACTION_IMAGE_CAPTURE);
+
+    // 系统版本大于N的统一用FileProvider处理
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+
+        // 将文件转换成content://Uri的形式
+        Uri photoURI = FileProvider.getUriForFile(activity,
+                activity.getPackageName()+ ".provider",
+                new File(photoPath));
+
+        // 申请临时访问权限
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_GRANT_READ_URI_PERMISSION
+                | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+        intent.putExtra(MediaStore.EXTRA_OUTPUT, photoURI);
+    } else {
+        intent.addCategory(Intent.CATEGORY_DEFAULT);
+        Uri uri = Uri.parse("file://" + photoPath);
+        intent.putExtra(MediaStore.EXTRA_OUTPUT, uri);
+    }
+    activity.startActivityForResult(intent, requestCode);
