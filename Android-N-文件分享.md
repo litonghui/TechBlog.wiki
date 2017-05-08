@@ -15,3 +15,20 @@
         android:name="android.support.FILE_PROVIDER_PATHS"
         android:resource="@xml/provider_paths" />
 </provider>
+其中 res/xml/provider_paths.xml：
+
+    <paths xmlns:android="http://schemas.android.com/apk/res/android">
+        <files-path  path="." name="root" />
+        <files-path  path="images/" name="my_images" />
+        <files-path  path="audios/" name="my_audios" />
+        ...
+    </paths>
+
+paths中可以定义以下子节点
+
+    子节点	对应路径
+    files-path	         Context.getFilesDir()
+    cache-path	         Context.getCacheDir()
+    external-path            Environment.getExternalStorageDirectory()
+    external-files-path	 Context.getExternalFilesDir(null)
+    external-cache-path	 Context.getExternalCacheDir()
