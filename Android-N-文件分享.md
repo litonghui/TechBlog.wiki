@@ -4,3 +4,14 @@
 ##### 2. 在Android6.0之后引入运行时权限，如果接收file://Uri的app没有申请READ_EXTERNAL_STORAGE权限，在读取文件时会引发崩溃。
 
 #### 解决方案，用[FileProvider](https://developer.android.com/reference/android/support/v4/content/FileProvider.html) 的content:// Uri 代替
+#### 在AndroidManifest.xml的<application>节点中添加<provider>
+
+    <provider
+    android:name="android.support.v4.content.FileProvider"
+    android:authorities="${applicationId}.fileprovider"
+    android:exported="false"
+    android:grantUriPermissions="true">
+    <meta-data
+        android:name="android.support.FILE_PROVIDER_PATHS"
+        android:resource="@xml/provider_paths" />
+</provider>
