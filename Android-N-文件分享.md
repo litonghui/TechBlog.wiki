@@ -66,3 +66,4 @@ paths中可以定义以下子节点
         intent.putExtra(MediaStore.EXTRA_OUTPUT, uri);
     }
     activity.startActivityForResult(intent, requestCode);
+#### 参考：[FileProvider 在 Android N 上的应用](https://zhuanlan.zhihu.com/p/26139355)、[Android7.0应用间共享文件](http://www.jianshu.com/p/55a3b7039ef4)、[使用FileProvider解决file:// URI引起的FileUriExposedException](http://gelitenight.github.io/android/2017/01/29/solve-FileUriExposedException-caused-by-file-uri-with-FileProvider.html)
