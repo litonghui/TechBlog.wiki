@@ -1,4 +1,6 @@
 #### 对于软件分享功能，例如分享图片到微信好友或者朋友圈，Android提过几种方式，content://Uri 和 file://Uri通过Intent，最新的Android N 7.0 不再允许在app中把file://Uri暴露给其他app，包括但不局限于通过Intent或ClipData 等方法。关于文档中的[描述](https://developer.android.com/reference/android/os/FileUriExposedException.html)。
-### 使用file://Uri会有一些风险，比如：
-#### 1. 文件是私有的，接收file://Uri的app无法访问该文件。
-#### 2. 在Android6.0之后引入运行时权限，如果接收file://Uri的app没有申请READ_EXTERNAL_STORAGE权限，在读取文件时会引发崩溃。
+#### 原因是file://Uri存在一定风险
+##### 1. 文件是私有的，接收file://Uri的app无法访问该文件。
+##### 2. 在Android6.0之后引入运行时权限，如果接收file://Uri的app没有申请READ_EXTERNAL_STORAGE权限，在读取文件时会引发崩溃。
+
+#### 解决方案，用FileProvider 的content:// Uri 代替
