@@ -5,7 +5,7 @@
     [@sjs_232_143 init.d]#  service nginx start
     Redirecting to /bin/systemctl start  nginx.service
 
-#### 解决办法，重定向启动nginx：
+#### 解决办法，[重定向启动](https://www.centos.org/forums/viewtopic.php?t=58317)nginx：
     [@sjs_232_143 init.d]# systemctl -l enable nginx
     ln -s '/usr/lib/systemd/system/nginx.service' '/etc/systemd/system/multi-user.target.wants/nginx.service'
     [@sjs_232_143 init.d]# systemctl -l start nginx
