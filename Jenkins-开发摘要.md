@@ -8,4 +8,4 @@
 ##### 3.注册账号、设置密码
 ![](https://github.com/litonghui/TechBlog/blob/master/jenkins_3.png)
 ##### 4.设置安全矩阵并保存
-![](https://github.com/litonghui/TechBlog/blob/master/jenkins_4.png)
+![](https://github.com/litonghui/TechBlog/blob/master/jenkins_s.png)
