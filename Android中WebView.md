@@ -124,7 +124,13 @@
 * 内存泄露，造成ANR
 * Js 漏洞，信息泄露
 
-#### 六，WebView 缓存
+#### 六，WebView 缓存,H5 会根据自己的需要使用LocalStorage，Android WebView 默认不支持storage，需要自己设置。
+        webSettings.setDomStorageEnabled(true);
+        webSettings.setAppCacheMaxSize(1024*1024*8);
+        String appCachePath = getApplicationContext().getCacheDir().getAbsolutePath();
+        webSettings.setAppCachePath(appCachePath);
+        webSettings.setAllowFileAccess(true);
+        webSettings.setAppCacheEnabled(true);
 #### 七，容错处理
 #### 八，Release 混淆
 ##### Js在调用Native 方法，如果该方法被混淆会调用失败，需要客户端在混淆配置中,具体如下：
