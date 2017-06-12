@@ -8,3 +8,4 @@
                 return false;
             }
       });
+#### 2，TextView 长按文字出现系统的“复制”，”全选“等功能，需要xml中设置属性Android:textIsSelectable="true"，或者代码调用setTextIsSelectable(true);
