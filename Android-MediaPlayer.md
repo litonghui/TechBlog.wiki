@@ -25,6 +25,6 @@
 #### MediaPlayer  回调方法：
 ##### 1.setOnPreparedListener 视频加载完成，准备进入播放状态
 ##### 2.setOnBufferingUpdateListener 视频缓冲更新进度条 progressBar.setSecondaryProgress(bufferProgress)
-##### 3.setOnCompletionListener
-##### 4.setOnErrorListener
-##### 5.setOnVideoSizeChangedListener
+##### 3.setOnCompletionListener 视频播放完成回调
+##### 4.setOnErrorListener 视频播放中网络等错误回调
+##### 5.setOnVideoSizeChangedListener 视频大小回调，动态改变视频大小
