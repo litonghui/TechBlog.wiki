@@ -20,4 +20,4 @@
 
 #### MediaPlayer 注意的方法：
 ##### 1.其中MediaPlayer 提供了一个setDataSource 方法设置播放的地址，在这里用到反射方法设置播放地址。 
-##### 2.prepareAsync() 和 prepare() 
+##### 2.prepareAsync() 和 prepare()  Prepares the player for playback, synchronously.
