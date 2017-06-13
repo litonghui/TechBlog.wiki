@@ -23,5 +23,8 @@
 ##### 2.prepareAsync() 和 prepare()  同步和异步方式Prepares the player
 ##### 3.SurfaceTexture savedSurfaceTexture; 对于mediaPlayer.setSurface 设置对象必须为Surface ，所有需要重新构造，[更多关注](http://www.wfuyu.com/technology/22762.html)
 #### MediaPlayer  回调方法：
-
-
+##### 1.setOnPreparedListener 视频加载完成，准备进入播放状态
+##### 2.setOnBufferingUpdateListener 视频缓冲更新进度条 progressBar.setSecondaryProgress(bufferProgress)
+##### 3.setOnCompletionListener
+##### 4.setOnErrorListener
+##### 5.setOnVideoSizeChangedListener
