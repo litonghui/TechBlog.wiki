@@ -17,7 +17,7 @@
 ###### 查看手机型号。 输出结果：ATH-AL00 (荣耀7i )
 #### 8，adb shell screenrecord /sdcard/xxx.mp4
 ###### 录制屏幕，以mp4 格式保存到 /sdcard ,需要停止时按Ctrl+c ,
-#### 9，adb shell screencap –p 
+#### 9，adb shell screencap –p /sdcard/tmp.png
 ###### 截图已png后缀保存文件路径
 #### 10，adb shell /system/bin/screencap -p /sdcard/screenshot.png 
 ###### 截取屏幕，以png 格式保存到 /sdcard 
