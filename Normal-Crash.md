@@ -32,3 +32,5 @@
                                                     at android.support.v7.widget.ch.a(LinearLayoutManager.java:1994)
 ###### 查看crash定位到位置，发现是strings.xml 声明的字符串未找到，奔溃发生在一款480*800 的手机上面，其他大屏手机OK，最终查到结果发现strings.xml 被错放在values-hdpi-1208x720 文件夹下，造成小屏幕手机资源未找到crash。
 #### 3，在下载链接时候出现如下问题，while trying to execute request: javax.net.ssl.SSLPeerUnverifiedException: Cannot verify hostname: rd.e.sogou.com
+#### 4，安装apk 出现“Installation error: INSTALL_PARSE_FAILED_MANIFEST_MALFORMED”错误，
+###### AndroidManifest.xml file 中 多个activity 设置android.intent.action.MAIN 或者是activity 少设置 android.intent.action.MAIN。
