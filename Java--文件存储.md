@@ -66,3 +66,31 @@
 
             }
         });*/
+#### 3，创建文件夹并存储：
+###### 遇到一个bug，在创建文件夹并存储出现一异常，open failed: ENOENT (No such file or directory)，错误代码如下：
+    private void createRecordDir() {
+        File sampleDir = new File(Environment.getStorageDirectory() + File.separator
+                + "/lth/video/");
+        if (!sampleDir.exists())
+            sampleDir.mkdir();
+        try {
+            mRecordFile = File.createTempFile("recording", ".mp4", sampleDir);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+###### 查找原因是，在FileOutputStream创建一个流文件路径时文件应该存在，createTempleFile 对文件操作时不可以对文件直接操作，需要创建临时文件。如：
+    private void createRecordDir() {
+        File sampleDir = new File(Environment.getExternalStorageDirectory()
+                + File.separator + "lth/video/");//录制视频的保存地址
+        if (!sampleDir.exists()) {
+            sampleDir.mkdirs();
+        }
+        File vecordDir = sampleDir;
+        // 创建文件
+        try {
+            mRecordFile = File.createTempFile("recording", ".mp4", vecordDir);// mp4格式的录制的视频文件
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
