@@ -64,4 +64,37 @@
     [@sjs_232_143 nginx]# cd conf.d
     [@sjs_232_143 conf.d]# ls
     @  default.conf  gerrit.conf  jenkins.conf  m-icall.conf  node.com.conf
+#### 其中vim node.com.conf:
+
+    upstream riki {
+        server 127.0.0.1:3000;
+    }
+
+    upstream jenkins {
+        server 127.0.0.1:8089;
+    }
+
+
+    server {
+        listen 80 default_server;
+
+        #host 代理
+        server_name lth.sogou localhost;
+
+
+        location / {
+            # 反向代理，node
+            proxy_pass http://riki; 
+        }
+            # 反向代理，jenkins
+        location /jenkins{
+            proxy_pass http://jenkins;
+        }
+    }
+    其实查看default.conf 文件，发现如下，二级域名为/meizi ,如果默认没有二级域名，则依然会代理到http://127.0.0.1:3000
+    location /meizi{
+        proxy_pass http://127.0.0.1:3000;
+    }
+
+
 
