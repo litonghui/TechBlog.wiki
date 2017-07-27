@@ -60,5 +60,8 @@
     # 虚拟机配置
     include /etc/nginx/conf.d/*.conf;
     }
-
+#### 4. 关于nginx 虚拟机配置 cd /nginx/conf.d目录下的所有配置文件，例如：
+    [@sjs_232_143 nginx]# cd conf.d
+    [@sjs_232_143 conf.d]# ls
+    @  default.conf  gerrit.conf  jenkins.conf  m-icall.conf  node.com.conf
 
