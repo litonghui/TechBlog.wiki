@@ -32,3 +32,11 @@
            return name;
          }
 ### 总结，以上三种方式按照不同的需要，对应不同解法，获取相应app name 。
+##### 踩过的坑：ApplicationInfo.name 获取 app name ，获取的appInfo.name 为 null ，造成空指针异常。
+       try {
+                ApplicationInfo appInfo = context.getPackageManager()
+                        .getApplicationInfo(context.getPackageName(), PackageManager.GET_META_DATA);
+                name = appInfo.name;
+            } catch (NameNotFoundException e) {
+                e.printStackTrace();
+            }
