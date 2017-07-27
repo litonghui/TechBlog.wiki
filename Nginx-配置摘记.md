@@ -17,5 +17,48 @@
     root      2530     1  0 May19 ?        00:00:00 nginx: master process /usr/sbin   nginx -c /etc/nginx/nginx.conf
     root     15437 12435  0 15:29 pts/1    00:00:00 grep --color=auto nginx
     nginx    16551  2530  0 May19 ?        00:00:07 nginx: worker process
-#### 其中master process 中的/etc/nginx 为nginx 的安装路径。    
+#### 其中master process 中的/etc/nginx 为nginx 的安装路径。  
+#### 3. 其中 /nginx/conf(conf.d) 为配置文件目录;/nginx/nginx.conf 主配置文件，进入主配置文件 vim nginx.conf
+
+    # 定义Nginx 运行的用户和用户组
+    user  nginx; 
+    # nginx进程数
+    worker_processes  1;
+    #错误信息
+    error_log  /var/log/nginx/error.log warn;
+    # 进程文件
+    pid        /var/run/nginx.pid;
+
+    # 链接上限
+    events {
+        #单个进程最大连接数（连接数* 进程数） 
+        worker_connections  1024;
+    }
+
+
+    http {
+    # 文件扩展名与文件类型映射表
+    include       /etc/nginx/mime.types;
+    default_type  application/octet-stream;
+
+    log_format  main  '$remote_addr - $remote_user [$time_local] "$request" '
+                      '$status $body_bytes_sent "$http_referer" '
+                      '"$http_user_agent" "$http_x_forwarded_for"';
+
+    access_log  /var/log/nginx/access.log  main;
+
+    # 开启高效文件传输模式，sendfile指令指定nginx是否调用sendfile函数来输出文件，对于普通应用设为 on，如果用来进行下载等应用磁盘IO重负载应用，可设置为off，以平衡磁盘与网络I/O处理速度，降低系统的负载。注意：如果图片显示不正常把这个改 成off。
+
+    sendfile        on;
+    #tcp_nopush     on;
+
+    # 长连接时间
+    keepalive_timeout  65;
+
+    #gzip  on;
+
+    # 虚拟机配置
+    include /etc/nginx/conf.d/*.conf;
+    }
+
 
