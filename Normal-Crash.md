@@ -34,3 +34,13 @@
 #### 3，在下载链接时候出现如下问题，while trying to execute request: javax.net.ssl.SSLPeerUnverifiedException: Cannot verify hostname: rd.e.sogou.com
 #### 4，安装apk 出现“Installation error: INSTALL_PARSE_FAILED_MANIFEST_MALFORMED”错误，
 ###### AndroidManifest.xml file 中 多个activity 设置android.intent.action.MAIN 或者是activity 少设置 android.intent.action.MAIN。
+#### 5，java.lang.NoClassDefFoundError
+     该异常表示找不到类定义，当JVM或者ClassLoader实例尝试装载该类的定义（这通常是一个方法调用或者new表达式创建一个实例过程的一部分）而这个类定义并没有找时所抛出的错误。
+####  [解决方案]：NoClassDefFoundError异常一般出现在编译环境和运行环境不一致的情况下，就是说有可能在编译过后更改了Classpath或者jar包所以导致在运行的过程中JVM或者ClassLoader无法找到这个类的定义。
+###### 1.分dex包编程，如果依赖的dex包删除了指定的类，执行初始化方法时将会报错；
+###### 2.使用第三方SDK或插件化编程时，动态加载或实例化类失败将会报错；
+###### 3.系统资源紧张时，当大量class需要加载到内存的时候，处于竞争关系，部分calss竞争失败，导致加载不成功；
+###### 4.装载并初始化一个类时失败（比如静态块抛 java.lang.ExceptionInInitializerError 异常），然后再次引用此类也会提示NoClassDefFoundErr 错误；
+###### 5.手机系统版本或硬件设备不匹配（如ble设备只支持18以上SDK），程序引用的class在低版本中不存在，导致NoClassDefFoundErr 错误。
+###### 6.so文件找不到,设备平台armeabi-v7a,但是我的so库是放在armeabi中的,解决方法新建一个armeabi-v7a包,并且把armeabi的文件拷贝过来.
+#### 开发过程中注意sdk 版本，个别API 在低版本上会发生崩溃，虽然好多软件低版本不支持，但是这些会提高你的崩溃率。
