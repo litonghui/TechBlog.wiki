@@ -24,3 +24,12 @@
         } catch (IOException e) {
             e.printStackTrace();
         }
+#### 3,Bitmap 与 Byte 之间转换：
+    public static byte[] BitmapToBytes(Bitmap bitmap){
+        ByteArrayOutputStream stream = new ByteArrayOutputStream();
+        bitmap.compress(Bitmap.CompressFormat.PNG,100,stream);
+        return stream.toByteArray();
+    }
+    public static Bitmap BytesToBitmap(byte[]  bytes){
+        return BitmapFactory.decodeByteArray(bytes, 0, bytes.length);  
+    }
