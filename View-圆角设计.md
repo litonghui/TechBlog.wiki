@@ -29,3 +29,4 @@
         drawable.setGradientType(GradientDrawable.RADIAL_GRADIENT);
         return drawable;
     }
+###### GradientDrawable  和 shape 设计方式相同，可以避免绘制过程中出现空心矩形圆角和边宽度不一致问题。
