@@ -33,3 +33,27 @@
     public static Bitmap BytesToBitmap(byte[]  bytes){
         return BitmapFactory.decodeByteArray(bytes, 0, bytes.length);  
     }
+#### 4,图片部分透明度设置，通过获取argb,位运算，降低透明度。
+    /**
+     * 设置图片 Bitmap任意透明度
+     *
+     * @param org
+     * @param number    的范围是0-100，0表示完全透明即完全看不到
+     * @param positioin 1/2;1/4 等 范围0-1，1表示整个图片
+     * @return
+     */
+    public static Bitmap getTransparentBitmap(Bitmap org, int number, double positioin) {
+        if (org != null) {
+            int[] argb = new int[org.getWidth() * org.getHeight()];
+            org.getPixels(argb, 0, org.getWidth(), 0, 0, org.getWidth(), org.getHeight());
+            // 获得图片的ARGB值
+            number = number * 255 / 100;
+            for (int i = (int) (argb.length *  positioin); i < argb.length; i++) {//
+                argb[i] = (number << 24) | (argb[i] & 0x00FFFFFF);
+            }
+            org = Bitmap.createBitmap(argb, org.getWidth(),
+                    org.getHeight(), Config.ARGB_8888);
+            return org;
+        }
+        return org;
+    }
