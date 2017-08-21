@@ -29,3 +29,19 @@
 ##### 其中增加centerColor 是避免整张图片被蒙住，上面图片还是清晰可见的。
 #### xml 布局shape 文件可以方便实现蒙层效果，但是对于颜色可以配置的模糊效果就无法实现，通过Shader 子类实现。
 ## Shader 子类
+#####  使用LinearGradient  对 bitmap 线性渲染。
+    public static Bitmap addGradient(Bitmap originalBitmap,int templateColor) {
+        int width = originalBitmap.getWidth();
+        int height = originalBitmap.getHeight();
+        Bitmap updatedBitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(updatedBitmap);
+        canvas.drawBitmap(originalBitmap, 0, 0, null);
+
+        Paint paint = new Paint();
+        LinearGradient linearGradient = new LinearGradient(0, height / 4, 0, height * 3 / 4,
+                Color.TRANSPARENT, templateColor, Shader.TileMode.CLAMP);
+        paint.setShader(linearGradient);
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_ATOP));
+        canvas.drawRect(0, 0, width, height, paint);
+        return updatedBitmap;
+    }
