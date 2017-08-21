@@ -26,5 +26,6 @@
         android:centerColor="00ffffff"
         android:type="linear"/>
     </shape>
-##### 其中
+##### 其中增加centerColor 是避免整张图片被蒙住，上面图片还是清晰可见的。
+#### xml 布局shape 文件可以方便实现蒙层效果，但是对于颜色可以配置的模糊效果就无法实现，通过Shader 子类实现。
 ## Shader 子类
