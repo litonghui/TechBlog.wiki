@@ -65,3 +65,13 @@
         }
         arr[i] = num;
     }
+
+#### 测试一下设计是否正确（Android log 方式）：
+
+        int[][] matrix = {{4, 12, 13}, {1, 45, 7}, {8, 9, 12}, {0, 6, 11}};
+        int [] max = findMaxArray(matrix,8);
+        StringBuilder builder = new StringBuilder();
+        for (int m:max){
+            builder.append(m).append(",");
+        }
+        Log.v("lth","max:"+builder);
