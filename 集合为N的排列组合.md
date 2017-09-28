@@ -28,3 +28,26 @@
             out.remove(out.size() - 1);
         }
     }
+### 分析算法二：回归数学问题，其实质为所有元素的排列组合:n!，其中 n 为数组的长度。同理借助回溯方法求解，将数组中所有的元素从第一个开始加入集合out，避免重复添加，比如添加元素1，回溯查找除1以外的其他元素，添加out 中，如果out size 等于 数组长度，add res 并返回；添加成功过的元素需要删除，保证其他元素可以添加。
+    public List<List<Integer>> permute(int[] nums) {
+        List<List<Integer>> res = new ArrayList<>();
+        if(nums.length!=0) {
+            List<Integer> out = new ArrayList<>();
+            levelPermute(res, out, nums);
+        }
+        return res;
+    }
+
+    public void levelPermute(List<List<Integer>> res,List<Integer> out, int[] nums) {
+        if (out.size() == nums.length) {
+            res.add(new ArrayList<>(out));
+            return;
+        }
+        for (int i = 0; i < nums.length; i++) {
+            if (!out.contains(nums[i])) {
+                out.add(nums[i]);
+                levelPermute(res, out, nums);
+                out.remove(out.size() - 1);
+            }
+        }
+    }
