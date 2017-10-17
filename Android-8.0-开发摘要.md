@@ -15,4 +15,4 @@
             catch(Exception ex){  
             }
          }
-##### 遗憾的是在Android 8.0 以上，getPackageSizeInfo 被 getPackageSizeInfoAsUser 替换，以前的逻辑需要通过版本适配去修复，否则会直接进入 catch 
+##### 遗憾的是在Android 8.0 以上，getPackageSizeInfo 被 getPackageSizeInfoAsUser 替换，以前的逻辑需要通过版本适配去修复，否则会直接进入 catch .最近在做适配的时候发现这个问题，项目通过版本适配做了处理，刚好也有相关文章介绍，摘要一下。[Android-O-版本安装包大小获取失败问题分析及解决](http://blog.leanote.com/post/svenpaper/Android-O-%E7%89%88%E6%9C%AC%E5%AE%89%E8%A3%85%E5%8C%85%E5%A4%A7%E5%B0%8F%E8%8E%B7%E5%8F%96%E5%A4%B1%E8%B4%A5%E9%97%AE%E9%A2%98%E5%88%86%E6%9E%90%E5%8F%8A%E8%A7%A3%E5%86%B3)
