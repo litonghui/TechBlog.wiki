@@ -1,4 +1,4 @@
-### Android 8.0 发布有一段时间了，从官方定义的 Android O 新特性概括两点为  _Fluid Experience_ （流畅性） 和 _Vitals _（核心功能），对于它新特性不做过多解释，作为开发同学，我们往往关注是新系统又有什么限制？基于安全上的新方法？哪些方法被抛弃？
+### Android 8.0 发布有一段时间了，从官方定义的 Android O 新特性概括两点为  _Fluid Experience_ （流畅性） 和  _Vitals_ （核心功能），对于它新特性不做过多解释，作为开发同学，我们往往关注是新系统又有什么限制？基于安全上的新方法？哪些方法被抛弃？
 #### 一，getPackageSizeInfo 方法废弃
 ##### 在PackageManager 中 提供了一个获取安装包资源的方法，通过包名获取应用程序的缓存，应用程序大小，数据大小，一般清理软件都会用到这个方法扫描安装应用缓存信息，通过反射实现的。
      /*Retrieve the size information for a package.*/
