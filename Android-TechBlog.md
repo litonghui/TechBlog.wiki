@@ -16,7 +16,7 @@
 [Normal-Crash](https://github.com/litonghui/TechBlog/wiki/Normal-Crash)、
 [Take-care-of-Glide](https://github.com/litonghui/TechBlog/wiki/Take-care-of-Glide)、[Anroid-Network-Change](https://github.com/litonghui/TechBlog/wiki/Anroid-Network-Change)、[Umeng-Push](https://github.com/litonghui/TechBlog/wiki/Umeng-Push)、[Android-N 特性](https://github.com/litonghui/TechBlog/wiki/Android-N-%E6%96%87%E4%BB%B6%E5%88%86%E4%BA%AB)、[Activity Alias 动态改变Launcher Icon](https://github.com/litonghui/TechBlog/wiki/Activity-Alias-%E5%8A%A8%E6%80%81%E6%94%B9%E5%8F%98Launcher-Icon)、[Fragment 理解](https://github.com/litonghui/TechBlog/wiki/Fragment-%E5%AD%A6%E4%B9%A0%E7%90%86%E8%A7%A3)、[MIUI 和 EMUI 系统版本号获取](https://github.com/litonghui/TechBlog/wiki/MIUI-%E5%92%8C-EMUI-%E7%B3%BB%E7%BB%9F%E7%89%88%E6%9C%AC%E5%8F%B7%E8%8E%B7%E5%8F%96)、[Android 图片相关](https://github.com/litonghui/TechBlog/wiki/Android%E5%9B%BE%E7%89%87)、[Android-App-Name](https://github.com/litonghui/TechBlog/wiki/Android-App-Name)、[APK-签名信息查询](https://github.com/litonghui/TechBlog/wiki/APK-%E7%AD%BE%E5%90%8D%E4%BF%A1%E6%81%AF%E6%9F%A5%E8%AF%A2)、[Android-资源获取&删除](https://github.com/litonghui/TechBlog/wiki/Android-%E8%B5%84%E6%BA%90%E8%8E%B7%E5%8F%96)、[Android 8.0 开发摘要](https://github.com/litonghui/TechBlog/wiki/Android-8.0-%E5%BC%80%E5%8F%91%E6%91%98%E8%A6%81)、[Android 进程摘要](https://github.com/litonghui/TechBlog/wiki/Android-%E8%BF%9B%E7%A8%8B%E6%91%98%E8%A6%81)
 
-# Android  权限
+## Android  权限
 [Android-Manifest-权限获取](https://github.com/litonghui/TechBlog/wiki/Android-Manifest-%E6%9D%83%E9%99%90%E8%8E%B7%E5%8F%96)、[Android-6.0-Permission](https://github.com/litonghui/Android-/wiki/Android-6.0-Permission)、
 
 
