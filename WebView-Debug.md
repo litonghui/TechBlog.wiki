@@ -4,5 +4,5 @@
        if (Build.VERSION.SDK_INT >= 19){
             WebView.setWebContentsDebuggingEnabled(true);
         }
-2. 运行程序，通过USB连接电脑，在Chrome 中输入：chrome://inspect![](https://github.com/litonghui/TechBlog/blob/master/devices.png)
+2. 运行程序，通过USB连接电脑，在Chrome 中输入：chrome://inspect![](https://github.com/litonghui/CustomView/blob/master/resource/techblog/devices.png)
 3. 点击inspect 进入调试。
